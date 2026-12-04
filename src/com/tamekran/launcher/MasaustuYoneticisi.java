@@ -398,34 +398,54 @@ public class MasaustuYoneticisi {
 
             int sutun = AyarBankasi.getMasaustuSutun(context);
             int satir = AyarBankasi.getMasaustuSatir(context);
+            int toplamSayfa = getSayfaSayisi(context);
 
-            int hedefX = 0, hedefY = 0;
-            boolean bulundu = false;
+            int[] hedef = bosYerVeyaYeniSayfaBul(harita, sayfa, toplamSayfa, sutun, satir);
+            int hedefSayfa = hedef[0];
+            int hedefX = hedef[1];
+            int hedefY = hedef[2];
+            int yeniToplamSayfa = hedef[3];
+            if (yeniToplamSayfa > toplamSayfa) {
+                setSayfaSayisi(context, yeniToplamSayfa);
+            }
+            List<MasaustuOgesi> hedefListe = sayfaListesiAlVeyaOlustur(harita, hedefSayfa);
+            hedefListe.add(new MasaustuOgesi(paketAdi, hedefX, hedefY));
+            sayfalariKaydet(context, harita);
+        }
+    }
+
+    /**
+     * Tercih edilen sayfada boş hücre arar; o sayfa doluysa diğer sayfalara bakar,
+     * tüm sayfalar doluysa yeni sayfa açarak (0,0) koordinatını döner.
+     * Dönüş: {hedefSayfa, cellX, cellY, yeniToplamSayfa}
+     */
+    public static int[] bosYerVeyaYeniSayfaBul(
+            Map<Integer, List<MasaustuOgesi>> harita,
+            int tercihSayfa, int toplamSayfa, int sutun, int satir) {
+        int guvenliToplam = Math.max(1, toplamSayfa);
+        int baslangic = Math.max(0, Math.min(guvenliToplam - 1, tercihSayfa));
+
+        for (int offset = 0; offset < guvenliToplam; offset++) {
+            int s = (baslangic + offset) % guvenliToplam;
+            List<MasaustuOgesi> liste = harita != null ? harita.get(s) : null;
             for (int r = 0; r < satir; r++) {
                 for (int c = 0; c < sutun; c++) {
                     boolean dolu = false;
-                    for (MasaustuOgesi o : sayfaListesi) {
-                        if (hucreyiKapsiyorMu(o, c, r)) {
-                            dolu = true;
-                            break;
+                    if (liste != null) {
+                        for (MasaustuOgesi o : liste) {
+                            if (hucreyiKapsiyorMu(o, c, r)) {
+                                dolu = true;
+                                break;
+                            }
                         }
                     }
                     if (!dolu) {
-                        hedefX = c;
-                        hedefY = r;
-                        bulundu = true;
-                        break;
+                        return new int[]{s, c, r, guvenliToplam};
                     }
                 }
-                if (bulundu) break;
             }
-            if (!bulundu) {
-                hedefX = sayfaListesi.size() % sutun;
-                hedefY = sayfaListesi.size() / sutun;
-            }
-            sayfaListesi.add(new MasaustuOgesi(paketAdi, hedefX, hedefY));
-            sayfalariKaydet(context, harita);
         }
+        return new int[]{guvenliToplam, 0, 0, guvenliToplam + 1};
     }
 
     public static boolean isMasaustuKilitli(Context context) {

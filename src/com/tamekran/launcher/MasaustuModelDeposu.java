@@ -1030,15 +1030,14 @@ public class MasaustuModelDeposu {
             durum.ogeler.remove(klasor);
         }
         for (MasaustuKaydi oge : icerikler) {
-            oge.container = MasaustuKaydi.CONTAINER_MASAUSTU;
-            oge.sayfa = hedefSayfa;
             int[] bos = ilkBosHucreBul(durum.sayfaOgeleri(hedefSayfa), durum.sutun, durum.satir, 1, 1);
             if (bos == null) {
                 hedefSayfa++;
                 if (hedefSayfa >= durum.toplamSayfa) durum.toplamSayfa = hedefSayfa + 1;
-                oge.sayfa = hedefSayfa;
                 bos = ilkBosHucreBul(durum.sayfaOgeleri(hedefSayfa), durum.sutun, durum.satir, 1, 1);
             }
+            oge.container = MasaustuKaydi.CONTAINER_MASAUSTU;
+            oge.sayfa = hedefSayfa;
             oge.cellX = bos != null ? bos[0] : 0;
             oge.cellY = bos != null ? bos[1] : 0;
         }

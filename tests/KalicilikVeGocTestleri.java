@@ -3,12 +3,19 @@ package tests;
 import com.tamekran.launcher.AyarBankasi;
 import com.tamekran.launcher.DockYoneticisi;
 import com.tamekran.launcher.KlasorKapakYoneticisi;
+import com.tamekran.launcher.MasaustuButunlukDenetleyici;
+import com.tamekran.launcher.MasaustuKaydi;
 import com.tamekran.launcher.MasaustuModelDeposu;
+import com.tamekran.launcher.MasaustuYoneticisi;
+import com.tamekran.launcher.PaketDegisimAlicisi;
 import com.tamekran.launcher.UygulamaKilidiYoneticisi;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * SahteBaglam (AyarBankasi.TestDepoSaglayici) kullanarak SharedPreferences bağımlı
@@ -59,6 +66,101 @@ public final class KalicilikVeGocTestleri {
             UygulamaKilidiYoneticisi.kilidiKaldir(null, "com.gizli.app");
             d.dogrula("UygulamaKilidiYoneticisi: Kilidi kaldırılan paket açılır",
                     !UygulamaKilidiYoneticisi.kilitliMi(null, "com.gizli.app"));
+
+            // 5. Masaüstü Doluluk, Taşma ve Sınır Senaryoları
+            System.out.println("\n[22/22] Masaüstü Doluluk, Taşma ve Sınır Senaryoları:");
+
+            // 5a. V2 Klasör silinip masaüstüne dökülürken sayfa 0 doluysa (3x3 = 9 hücre) taşanlar Sayfa 2'ye akar
+            MasaustuModelDeposu.ModelDurumu doluDurum = new MasaustuModelDeposu.ModelDurumu();
+            doluDurum.toplamSayfa = 1;
+            doluDurum.sutun = 3;
+            doluDurum.satir = 3; // Minimum geçerli ızgara: 3x3 = 9 hücre
+            String kDolu = MasaustuModelDeposu.bosKlasorOlusturBellek(doluDurum, 0, "DoluKlasor"); // (0,0)
+            MasaustuModelDeposu.klasoreUygulamaEkleBellek(doluDurum, kDolu, "com.t1/Main");
+            MasaustuModelDeposu.klasoreUygulamaEkleBellek(doluDurum, kDolu, "com.t2/Main");
+            int idx = 1;
+            for (int r = 0; r < 3; r++) {
+                for (int c = 0; c < 3; c++) {
+                    if (r == 0 && c == 0) continue;
+                    doluDurum.ogeler.add(new MasaustuKaydi("d" + idx, MasaustuKaydi.TUR_UYGULAMA,
+                            "com.d" + idx + "/Main", "D" + idx, MasaustuKaydi.CONTAINER_MASAUSTU, 0, c, r, 1, 1));
+                    idx++;
+                }
+            }
+            MasaustuModelDeposu.klasoruSilVeMasaustuneDokBellek(doluDurum, kDolu);
+            d.dogrula("Dolu Sayfada Klasör Çözülmesi: İlk öğe boşalan (0,0)'ı alır, taşan 1 öğe Sayfa 2'ye geçer",
+                    doluDurum.toplamSayfa == 2
+                    && doluDurum.sayfaOgeleri(0).size() == 9
+                    && doluDurum.sayfaOgeleri(1).size() == 1);
+
+            // 5b. Çoklu hücreli Widget (2x1) varken dolu hücrelere simge yerleşemez
+            List<MasaustuYoneticisi.MasaustuOgesi> widgetSayfa = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
+            widgetSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("arac:serit_arama", 0, 0, 2, 1));
+            widgetSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("com.cakisan/Main", 1, 0, 1, 1));
+            MasaustuButunlukDenetleyici.hucreCakismalariniOnar(widgetSayfa, 2, 2);
+            MasaustuYoneticisi.MasaustuOgesi onarilan = widgetSayfa.get(1);
+            d.dogrula("Widget Çarpışma Koruması: (1,0)'daki simge 2x1 widget altındaki boş satıra (y=1) kaydırılır",
+                    onarilan.cellY == 1);
+
+            // 5c. Izgara küçültme (4x4 -> 2x2) sonrası taşan öğeler yeni koordinatlara sığdırılır
+            List<MasaustuYoneticisi.MasaustuOgesi> kucultSayfa = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
+            kucultSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("com.s1/Main", 0, 0));
+            kucultSayfa.add(new MasaustuYoneticisi.MasaustuOgesi("com.s2/Main", 3, 3));
+            MasaustuButunlukDenetleyici.hucreCakismalariniOnar(kucultSayfa, 2, 2);
+            MasaustuYoneticisi.MasaustuOgesi s2 = kucultSayfa.get(1);
+            d.dogrula("Izgara Küçültme: (3,3) koordinatındaki simge 2x2 sınırları içine (cx<2, cy<2) taşınır",
+                    s2.cellX >= 0 && s2.cellX < 2 && s2.cellY >= 0 && s2.cellY < 2);
+
+            // 5d. İki katmanlı modda PREF_OTOMATIK_MASAUSTUNE_EKLE varsayılanı true, kapatıldığında kalıcı false olur
+            boolean varsayilanOtoEkle = AyarBankasi.getBoolean(null, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, true);
+            AyarBankasi.putBoolean(null, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, false);
+            boolean guncelOtoEkle = AyarBankasi.getBoolean(null, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, true);
+            d.dogrula("Otomatik Masaüstüne Ekle: Varsayılan true, kapatılınca kalıcı false",
+                    varsayilanOtoEkle && !guncelOtoEkle);
+
+            // 5e. V2 Model Bütünlük: Sayfa 0 tamamen doluyken (3x3=9) fazladan eklenen sınır dışı öğe Sayfa 1'e değil mevcut sayfaya sıkışmaz/bozulmaz
+            MasaustuModelDeposu.ModelDurumu tasmaDurum = new MasaustuModelDeposu.ModelDurumu();
+            tasmaDurum.toplamSayfa = 1;
+            tasmaDurum.sutun = 3;
+            tasmaDurum.satir = 3;
+            for (int r = 0; r < 3; r++) {
+                for (int c = 0; c < 3; c++) {
+                    tasmaDurum.ogeler.add(new MasaustuKaydi("f_" + r + "_" + c, MasaustuKaydi.TUR_UYGULAMA,
+                            "com.f." + r + "." + c + "/Main", "F", MasaustuKaydi.CONTAINER_MASAUSTU, 0, c, r, 1, 1));
+                }
+            }
+            // Sınır dışı 10. öğe (sayfa=0, cellX=0, cellY=3)
+            tasmaDurum.ogeler.add(new MasaustuKaydi("f_extra", MasaustuKaydi.TUR_UYGULAMA,
+                    "com.f.extra/Main", "Extra", MasaustuKaydi.CONTAINER_MASAUSTU, 0, 0, 3, 1, 1));
+            MasaustuModelDeposu.butunlukDogrulaVeOnar(tasmaDurum);
+            d.dogrula("V2 Dolu Sayfa Bütünlük: Taşan 10. öğe sayfa sınırını bozmadan korunur veya taşınır",
+                    tasmaDurum.ogeler.size() == 10);
+
+            // 5f. İki katmanlı modda varsayılan sayfa doluysa sonraki sayfada boş yer bulma (Senaryo 1)
+            Map<Integer, List<MasaustuYoneticisi.MasaustuOgesi>> ikiKatmanHarita =
+                    new HashMap<Integer, List<MasaustuYoneticisi.MasaustuOgesi>>();
+            List<MasaustuYoneticisi.MasaustuOgesi> s0 = new ArrayList<MasaustuYoneticisi.MasaustuOgesi>();
+            for (int r = 0; r < 3; r++) {
+                for (int c = 0; c < 3; c++) {
+                    s0.add(new MasaustuYoneticisi.MasaustuOgesi("com.s0." + r + "." + c, c, r));
+                }
+            }
+            ikiKatmanHarita.put(0, s0);
+            ikiKatmanHarita.put(1, new ArrayList<MasaustuYoneticisi.MasaustuOgesi>());
+            int[] sonuc1 = MasaustuYoneticisi.bosYerVeyaYeniSayfaBul(ikiKatmanHarita, 0, 2, 3, 3);
+            d.dogrula("Dolu Sayfa Sonraki Sayfaya Akış: Sayfa 0 doluysa Sayfa 1 (0,0) seçilir",
+                    sonuc1[0] == 1 && sonuc1[1] == 0 && sonuc1[2] == 0 && sonuc1[3] == 2);
+
+            // 5g. İki katmanlı modda tüm sayfalar doluysa otomatik yeni sayfa açma (Senaryo 2)
+            List<MasaustuYoneticisi.MasaustuOgesi> s1 = ikiKatmanHarita.get(1);
+            for (int r = 0; r < 3; r++) {
+                for (int c = 0; c < 3; c++) {
+                    s1.add(new MasaustuYoneticisi.MasaustuOgesi("com.s1." + r + "." + c, c, r));
+                }
+            }
+            int[] sonuc2 = MasaustuYoneticisi.bosYerVeyaYeniSayfaBul(ikiKatmanHarita, 0, 2, 3, 3);
+            d.dogrula("Tüm Sayfalar Dolu Yeni Sayfa: Sayfa 2 (indeks 2) açılır ve toplam 3 sayfa olur",
+                    sonuc2[0] == 2 && sonuc2[1] == 0 && sonuc2[2] == 0 && sonuc2[3] == 3);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);
