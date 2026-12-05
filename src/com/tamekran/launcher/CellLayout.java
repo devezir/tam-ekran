@@ -21,6 +21,19 @@ public final class CellLayout extends ViewGroup {
     private Paint kilavuzCizgiBoyasi;
     private Paint kilavuzYaziBoyasi;
 
+    public static final int HEDEF_YOK = 0;
+    public static final int HEDEF_BOS = 1;
+    public static final int HEDEF_KLASOR = 2;
+    public static final int HEDEF_ENGELLI = 3;
+
+    private int hedefModu = HEDEF_YOK;
+    private int hedefCellX = -1;
+    private int hedefCellY = -1;
+    private int hedefSpanX = 1;
+    private int hedefSpanY = 1;
+    private Paint hedefDolguBoyasi;
+    private Paint hedefCerceveBoyasi;
+
     public CellLayout(Context context) {
         super(context);
         init();
@@ -213,7 +226,123 @@ public final class CellLayout extends ViewGroup {
                 }
             }
         }
+        hedefOnizlemeCiz(canvas);
         super.dispatchDraw(canvas);
+    }
+
+    private void hedefOnizlemeCiz(Canvas canvas) {
+        if (hedefModu == HEDEF_YOK || hedefCellX < 0 || hedefCellY < 0) return;
+        int padLeft = getPaddingLeft();
+        int padTop = getPaddingTop();
+        int usableW = getWidth() - padLeft - getPaddingRight();
+        int usableH = getHeight() - padTop - getPaddingBottom();
+        if (usableW <= 0 || usableH <= 0 || sutunSayisi <= 0 || satirSayisi <= 0) return;
+
+        int cellW = usableW / sutunSayisi;
+        int cellH = usableH / satirSayisi;
+        if (cellW <= 0 || cellH <= 0) return;
+
+        if (hedefDolguBoyasi == null) {
+            hedefDolguBoyasi = new Paint(Paint.ANTI_ALIAS_FLAG);
+            hedefDolguBoyasi.setStyle(Paint.Style.FILL);
+        }
+        if (hedefCerceveBoyasi == null) {
+            hedefCerceveBoyasi = new Paint(Paint.ANTI_ALIAS_FLAG);
+            hedefCerceveBoyasi.setStyle(Paint.Style.STROKE);
+            hedefCerceveBoyasi.setStrokeWidth(ArayuzYardimcisi.dpToPx(getContext(), 2));
+        }
+
+        float left = padLeft + hedefCellX * cellW;
+        float top = padTop + hedefCellY * cellH;
+        float right = left + Math.max(1, hedefSpanX) * cellW;
+        float bottom = top + Math.max(1, hedefSpanY) * cellH;
+
+        if (hedefModu == HEDEF_KLASOR) {
+            hedefDolguBoyasi.setColor(0x3800E5FF);
+            hedefCerceveBoyasi.setColor(0xEE00E5FF);
+            float cx = (left + right) / 2.0f;
+            float cy = (top + bottom) / 2.0f;
+            float r = Math.min(cellW, cellH) * 0.42f;
+            canvas.drawCircle(cx, cy, r, hedefDolguBoyasi);
+            canvas.drawCircle(cx, cy, r, hedefCerceveBoyasi);
+        } else if (hedefModu == HEDEF_ENGELLI) {
+            hedefDolguBoyasi.setColor(0x33FF5252);
+            hedefCerceveBoyasi.setColor(0xEEFF5252);
+            canvas.drawRect(left + 3, top + 3, right - 3, bottom - 3, hedefDolguBoyasi);
+            canvas.drawRect(left + 3, top + 3, right - 3, bottom - 3, hedefCerceveBoyasi);
+        } else {
+            hedefDolguBoyasi.setColor(0x2800E5FF);
+            hedefCerceveBoyasi.setColor(0xBB00E5FF);
+            canvas.drawRect(left + 3, top + 3, right - 3, bottom - 3, hedefDolguBoyasi);
+            canvas.drawRect(left + 3, top + 3, right - 3, bottom - 3, hedefCerceveBoyasi);
+        }
+    }
+
+    public void setSuruklemeHedefi(int cellX, int cellY, int spanX, int spanY, int mod) {
+        int sX = Math.max(1, spanX);
+        int sY = Math.max(1, spanY);
+        if (this.hedefModu == mod && this.hedefCellX == cellX && this.hedefCellY == cellY
+                && this.hedefSpanX == sX && this.hedefSpanY == sY) {
+            return;
+        }
+        this.hedefModu = mod;
+        this.hedefCellX = cellX;
+        this.hedefCellY = cellY;
+        this.hedefSpanX = sX;
+        this.hedefSpanY = sY;
+        invalidate();
+    }
+
+    public void suruklemeHedefiniTemizle() {
+        if (this.hedefModu == HEDEF_YOK) return;
+        this.hedefModu = HEDEF_YOK;
+        this.hedefCellX = -1;
+        this.hedefCellY = -1;
+        this.hedefSpanX = 1;
+        this.hedefSpanY = 1;
+        invalidate();
+    }
+
+    /**
+     * Belirtilen (cellX, cellY, spanX, spanY) alanının haricView dışında tamamen boş olup olmadığını döner.
+     */
+    public boolean alanBosMu(int cellX, int cellY, int spanX, int spanY, View haricView) {
+        if (cellX < 0 || cellY < 0 || cellX + spanX > sutunSayisi || cellY + spanY > satirSayisi) {
+            return false;
+        }
+        for (int r = cellY; r < cellY + spanY; r++) {
+            for (int c = cellX; c < cellX + spanX; c++) {
+                View v = findChildAtCell(c, r);
+                if (v != null && v != haricView) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Sürükleme bırakma hedefi modunu saf mantıkla hesaplar (test edilebilir).
+     */
+    public static int suruklemeHedefModuHesapla(
+            boolean suruklenenAracMi,
+            boolean suruklenenKlasorMi,
+            boolean hedefHucreDoluMu,
+            boolean hedefAracMi,
+            boolean hedefKlasorMi,
+            boolean ayniOgeMi,
+            boolean alanBosMu) {
+        if (ayniOgeMi) return HEDEF_BOS;
+        if (hedefHucreDoluMu) {
+            if (!suruklenenAracMi && !hedefAracMi) {
+                if (!suruklenenKlasorMi) {
+                    return HEDEF_KLASOR;
+                }
+                return alanBosMu ? HEDEF_BOS : HEDEF_ENGELLI;
+            }
+            return HEDEF_ENGELLI;
+        }
+        return alanBosMu ? HEDEF_BOS : HEDEF_ENGELLI;
     }
 
     /**

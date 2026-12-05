@@ -1,6 +1,7 @@
 package tests;
 
 import com.tamekran.launcher.AyarBankasi;
+import com.tamekran.launcher.CellLayout;
 import com.tamekran.launcher.DockYoneticisi;
 import com.tamekran.launcher.KlasorKapakYoneticisi;
 import com.tamekran.launcher.MasaustuButunlukDenetleyici;
@@ -161,6 +162,16 @@ public final class KalicilikVeGocTestleri {
             int[] sonuc2 = MasaustuYoneticisi.bosYerVeyaYeniSayfaBul(ikiKatmanHarita, 0, 2, 3, 3);
             d.dogrula("Tüm Sayfalar Dolu Yeni Sayfa: Sayfa 2 (indeks 2) açılır ve toplam 3 sayfa olur",
                     sonuc2[0] == 2 && sonuc2[1] == 0 && sonuc2[2] == 0 && sonuc2[3] == 3);
+
+            // 5h. Sürükleme hedef modu kuralları (Klasörleme vs Widget Engeli)
+            d.dogrula("Sürükleme Hedefi: Uygulama -> Uygulama klasörleme halkası (HEDEF_KLASOR)",
+                    CellLayout.suruklemeHedefModuHesapla(false, false, true, false, false, false, false) == CellLayout.HEDEF_KLASOR);
+            d.dogrula("Sürükleme Hedefi: Widget -> Widget bırakma engellenir (HEDEF_ENGELLI)",
+                    CellLayout.suruklemeHedefModuHesapla(true, false, true, true, false, false, false) == CellLayout.HEDEF_ENGELLI);
+            d.dogrula("Sürükleme Hedefi: Uygulama -> Widget bırakma engellenir (HEDEF_ENGELLI)",
+                    CellLayout.suruklemeHedefModuHesapla(false, false, true, true, false, false, false) == CellLayout.HEDEF_ENGELLI);
+            d.dogrula("Sürükleme Hedefi: Boş alana bırakma (HEDEF_BOS)",
+                    CellLayout.suruklemeHedefModuHesapla(true, false, false, false, false, false, true) == CellLayout.HEDEF_BOS);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

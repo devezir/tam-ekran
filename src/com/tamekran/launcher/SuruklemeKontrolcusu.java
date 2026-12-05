@@ -25,6 +25,8 @@ public class SuruklemeKontrolcusu {
         void onMasaustuGuncelle();
         void onDockGuncelle();
         void onCekmeceKapat();
+        void onMasaustuSurukleniyor(SuruklemeVerisi veri, float screenX, float screenY);
+        void onSuruklemeBitti();
         boolean onMasaustuneBirakildi(SuruklemeVerisi veri, float screenX, float screenY);
     }
 
@@ -119,6 +121,9 @@ public class SuruklemeKontrolcusu {
         // Masaüstü Ölçeğini Normale Getir
         if (workspace != null && Build.VERSION.SDK_INT >= 11) {
             workspace.animate().scaleX(1.0f).scaleY(1.0f).setDuration(200).start();
+        }
+        if (dinleyici != null) {
+            dinleyici.onSuruklemeBitti();
         }
     }
 
@@ -237,6 +242,14 @@ public class SuruklemeKontrolcusu {
                             return true;
 
                         case DragEvent.ACTION_DRAG_LOCATION:
+                            if (dinleyici != null) {
+                                SuruklemeVerisi konumVeri = cozumleVeri(event);
+                                if (konumVeri != null) {
+                                    int[] wLoc = new int[2];
+                                    v.getLocationOnScreen(wLoc);
+                                    dinleyici.onMasaustuSurukleniyor(konumVeri, wLoc[0] + event.getX(), wLoc[1] + event.getY());
+                                }
+                            }
                             // Kenarlara gelince Nova tarzı otomatik sayfa çevirme
                             long suan = System.currentTimeMillis();
                             if (suan - sonSayfaDegisimZamani > 650) {

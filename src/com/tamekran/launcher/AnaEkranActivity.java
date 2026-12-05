@@ -1038,6 +1038,16 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
                     }
 
                     @Override
+                    public void onMasaustuSurukleniyor(SuruklemeVerisi veri, float screenX, float screenY) {
+                        masaustuSurukleniyorGuncelle(veri, screenX, screenY);
+                    }
+
+                    @Override
+                    public void onSuruklemeBitti() {
+                        masaustuOnizlemeyiTemizle();
+                    }
+
+                    @Override
                     public boolean onMasaustuneBirakildi(SuruklemeVerisi veri, float screenX, float screenY) {
                         return masaustuneBirakilaniIsle(veri, screenX, screenY);
                     }
@@ -1059,6 +1069,68 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
 
     public boolean isMasaustuKilitli() {
         return AyarBankasi.isMasaustuKilitli(this);
+    }
+
+    private CellLayout sonOnizlemeCellLayout;
+
+    private int hedefModuHesaplaVeUygula(CellLayout cl, int aktifSayfa, SuruklemeVerisi veri, int targetX, int targetY) {
+        int spanX = Math.max(1, veri.spanX);
+        int spanY = Math.max(1, veri.spanY);
+        int sutun = cl.getSutunSayisi();
+        int satir = cl.getSatirSayisi();
+        int clampedX = Math.max(0, Math.min(Math.max(0, sutun - spanX), targetX));
+        int clampedY = Math.max(0, Math.min(Math.max(0, satir - spanY), targetY));
+
+        View existingChild = cl.findChildAtCell(clampedX, clampedY);
+        UygulamaBilgisi hedefApp = (existingChild != null && existingChild.getTag() instanceof UygulamaBilgisi)
+                ? (UygulamaBilgisi) existingChild.getTag() : null;
+
+        boolean suruklenenArac = veri.app.paketAdi != null
+                && (veri.app.paketAdi.startsWith("arac:") || veri.app.paketAdi.startsWith("widget:"));
+        boolean suruklenenKlasor = veri.app.paketAdi != null && veri.app.paketAdi.startsWith("klasor:");
+        boolean hedefArac = existingChild != null && (hedefApp == null
+                || (hedefApp.paketAdi != null && (hedefApp.paketAdi.startsWith("arac:") || hedefApp.paketAdi.startsWith("widget:"))));
+        boolean hedefKlasor = hedefApp != null && hedefApp.paketAdi != null && hedefApp.paketAdi.startsWith("klasor:");
+
+        View kaynakView = (veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakSayfa == aktifSayfa)
+                ? cl.findChildAtCell(veri.kaynakCellX, veri.kaynakCellY) : null;
+        boolean ayniOge = (existingChild != null && existingChild == kaynakView)
+                || (hedefApp != null && DockYoneticisi.bilesenEslesiyorMu(veri.app.getBilesenKimligi(), hedefApp.getBilesenKimligi())
+                    && veri.kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU && veri.kaynakSayfa == aktifSayfa);
+        boolean alanBos = cl.alanBosMu(clampedX, clampedY, spanX, spanY, kaynakView);
+
+        return CellLayout.suruklemeHedefModuHesapla(
+                suruklenenArac, suruklenenKlasor,
+                existingChild != null, hedefArac, hedefKlasor,
+                ayniOge, alanBos);
+    }
+
+    private void masaustuSurukleniyorGuncelle(SuruklemeVerisi veri, float screenX, float screenY) {
+        if (veri == null || veri.app == null || masaustuGorunumKontrolcusu == null) return;
+        int aktifSayfa = getAktifSayfa();
+        CellLayout cl = masaustuGorunumKontrolcusu.getSayfaCellLayout(aktifSayfa);
+        if (cl == null) return;
+        if (sonOnizlemeCellLayout != null && sonOnizlemeCellLayout != cl) {
+            sonOnizlemeCellLayout.suruklemeHedefiniTemizle();
+        }
+        sonOnizlemeCellLayout = cl;
+
+        int[] loc = new int[2];
+        cl.getLocationOnScreen(loc);
+        int[] cell = cl.pixelToCell(screenX - loc[0], screenY - loc[1]);
+        int spanX = Math.max(1, veri.spanX);
+        int spanY = Math.max(1, veri.spanY);
+        int clampedX = Math.max(0, Math.min(Math.max(0, cl.getSutunSayisi() - spanX), cell[0]));
+        int clampedY = Math.max(0, Math.min(Math.max(0, cl.getSatirSayisi() - spanY), cell[1]));
+        int mod = hedefModuHesaplaVeUygula(cl, aktifSayfa, veri, clampedX, clampedY);
+        cl.setSuruklemeHedefi(clampedX, clampedY, spanX, spanY, mod);
+    }
+
+    private void masaustuOnizlemeyiTemizle() {
+        if (sonOnizlemeCellLayout != null) {
+            sonOnizlemeCellLayout.suruklemeHedefiniTemizle();
+            sonOnizlemeCellLayout = null;
+        }
     }
 
     /**
@@ -1083,6 +1155,12 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
         int[] targetCell = cl.pixelToCell(relX, relY);
         int targetX = targetCell[0];
         int targetY = targetCell[1];
+
+        int hedefModu = hedefModuHesaplaVeUygula(cl, aktifSayfa, veri, targetX, targetY);
+        if (hedefModu == CellLayout.HEDEF_ENGELLI) {
+            ArayuzYardimcisi.toast(this, "Bu alan dolu / Widget'lar klasörlenemez.");
+            return true;
+        }
 
         View existingChild = cl.findChildAtCell(targetX, targetY);
         UygulamaBilgisi hedefApp = (existingChild != null && existingChild.getTag() instanceof UygulamaBilgisi)
