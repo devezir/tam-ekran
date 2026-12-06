@@ -35,4 +35,5 @@ teknik kapıları sağlamlaştırmak. Kapsam:
 - [x] `python test.py` (322/322) ve `python build.py` sıfır hatayla doğrulandı.
 - [x] `python build.py --playstore` targetSdk 36 AAB üretimi ve `bundletool validate` doğrulandı.
 - [x] Play yayın rehberi, politika/Data Safety yanıtları ve mağaza metinleri `docs/play-store/` altına eklendi.
-- [ ] Değişiklikler gözden geçirilip `main`'e birleştirilecek.
+- [x] Değişiklikler `feat/saglamlastirma-dil-kapsami` dalında commit edilip `main`'e fast-forward ile birleştirildi.
+- [x] `PRIVACY.md` `main` dalına push edildi; GitHub üzerinden erişilebilir (HTTP 200).
