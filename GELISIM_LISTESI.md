@@ -14,7 +14,8 @@ Bu liste, ileride projeye kazandırılması planlanan ancak mevcut performansı 
   - **Açıklama:** `res/layout/*.xml` ve Java içinde hâlâ çok sayıda sabit Türkçe metin var (ayarlar başlıkları, diyalog mesajları, widget seçici vb.). Tam yerelleştirme için önce bu metinlerin kaynaklara taşınması gerekir.
 
 - [ ] **Play Store Yayın Hazırlığı:**
-  - **Açıklama:** Play App Signing / ayrı paket imza stratejisi, `QUERY_ALL_PACKAGES` ve `AccessibilityService` beyanları, Data Safety formu, mağaza görselleri ve `targetSdk 35` edge-to-edge testi.
+  - **Teknik Durum:** `build.py --playstore` targetSdk 36 (Android 16), OTA kapalı, `REQUEST_INSTALL_PACKAGES` kaldırılmış ve AAB `bundletool validate` kontrollü üretiyor. Ayrıntılı rehber: `docs/play-store/yayin-rehberi.md`.
+  - **Kalan:** Play App Signing / ayrı paket kararı, `QUERY_ALL_PACKAGES` ve `AccessibilityService` beyanları, Data Safety formu, mağaza görselleri ve gerçek cihazda Android 16 edge-to-edge/geri tuşu testi. Politika yanıtları: `docs/play-store/politikalar-ve-veri-guvenligi.md`.
 
 - [ ] **GitHub Actions Bulut CI/CD Otomasyonu (Seçenek 4):**
   - **Açıklama:** GitHub üzerinden otomatik APK derleme, test çalıştırma ve release oluşturma hattı.
@@ -23,5 +24,5 @@ Bu liste, ileride projeye kazandırılması planlanan ancak mevcut performansı 
 - [ ] **Android 14/15 Tahmini Geri Tuşu (Predictive Back Gesture):**
   - **Açıklama:** `OnBackInvokedDispatcher` ile modern cihazlarda yumuşak geri animasyon desteği.
 
-- [ ] **Android 15 Edge-to-Edge Sistem Çubuğu Dinleyicisi:**
-  - **Açıklama:** Mevcut interaktif güvenli alan kalibratörüne ek olarak yerel `WindowInsets` entegrasyonu.
+- [ ] **Android 16 Edge-to-Edge Sistem Çubuğu Dinleyicisi:**
+  - **Açıklama:** Play derlemesi targetSdk 36 olduğu için Android 16 edge-to-edge zorlaması geçerli. Mevcut interaktif güvenli alan kalibratörüne ek olarak yerel `WindowInsets` entegrasyonu ve gerçek cihaz testi gerekir.

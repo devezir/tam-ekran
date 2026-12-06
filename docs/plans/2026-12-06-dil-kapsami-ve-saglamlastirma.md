@@ -23,6 +23,8 @@ teknik kapıları sağlamlaştırmak. Kapsam:
 - **Uyumluluk:** `recreate()` yalnızca API 11+ için çağrılır; alt sürümlerde Intent ile yeniden başlatılır.
 - **Build güvenliği:** Play modu `version.json` değerlerini kullanır, `apkSha256` alanını değiştirmez,
   bundletool yoksa sessizce devam etmez.
+- **Play hedefi:** 31 Ağustos 2026 itibarıyla yeni uygulamalar için zorunlu olan **targetSdk 36
+  (Android 16)** kullanılır; Play keystore'u yoksa derleme fail-closed durur ve AAB doğrulanır.
 
 ## 3. Adımlar ve Test Planı
 - [x] Eksik 9 dili `docs/i18n-wip/` altına taşı; `res/values-*` yalnızca `en` kalsın.
@@ -31,5 +33,6 @@ teknik kapıları sağlamlaştırmak. Kapsam:
 - [x] `DilYoneticisi` + `AyarlarActivity` + `AnaEkranActivity` + `PinKisayolOnayActivity` dil akışı.
 - [x] `PRIVACY.md`, `docs/` ve plan dosyaları git allowlist'ine eklensin.
 - [x] `python test.py` (322/322) ve `python build.py` sıfır hatayla doğrulandı.
-- [x] `python build.py --playstore` AAB üretimi ve `bundletool validate` doğrulandı.
+- [x] `python build.py --playstore` targetSdk 36 AAB üretimi ve `bundletool validate` doğrulandı.
+- [x] Play yayın rehberi, politika/Data Safety yanıtları ve mağaza metinleri `docs/play-store/` altına eklendi.
 - [ ] Değişiklikler gözden geçirilip `main`'e birleştirilecek.

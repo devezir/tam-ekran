@@ -34,8 +34,13 @@ releases_dir = os.path.join(base_dir, "releases")
 keystore_file = os.path.join(base_dir, "keystore", "tamekran-release.jks")
 signing_props_file = os.path.join(base_dir, "keystore", "signing.properties")
 playstore_mode = "--playstore" in sys.argv
-if playstore_mode and os.path.exists(os.path.join(base_dir, "keystore", "vezir-android.jks")):
-    keystore_file = os.path.join(base_dir, "keystore", "vezir-android.jks")
+if playstore_mode:
+    # Play derlemesi yanlis anahtarla imzalanip magazaya yuklenmesin: fail-closed.
+    ps_keystore = os.path.join(base_dir, "keystore", "vezir-android.jks")
+    if not os.path.exists(ps_keystore):
+        print(f"[HATA] Play Store keystore bulunamadi: {ps_keystore}")
+        sys.exit(1)
+    keystore_file = ps_keystore
     ps_props = os.path.join(base_dir, "keystore", "playstore_signing.properties")
     if os.path.exists(ps_props):
         signing_props_file = ps_props
@@ -99,7 +104,7 @@ bayrak_file = os.path.join(base_dir, "src", "com", "tamekran", "launcher", "Ozel
 
 if playstore_mode:
     import atexit
-    print(f"[*] PLAY STORE MODU AKTIF: v{cur_vn} (vc{cur_vc}), targetSdk=35, REQUEST_INSTALL_PACKAGES ve OTA kapali.")
+    print(f"[*] PLAY STORE MODU AKTIF: v{cur_vn} (vc{cur_vc}), targetSdk=36, REQUEST_INSTALL_PACKAGES ve OTA kapali.")
     if os.path.exists(bayrak_file):
         with open(bayrak_file, "r", encoding="utf-8") as f:
             orig_bayrak = f.read()
@@ -140,6 +145,8 @@ if "--bump" in sys.argv:
     ver_data["versionCode"] = cur_vc
     ver_data["versionName"] = cur_vn
     ver_data["apkName"] = f"TamEkran_v{cur_vn}_vc{cur_vc}.apk"
+    # OTA diyalogu bu alani okur; yalnizca history guncellemek eski metni gosterirdi.
+    ver_data["changelog"] = desc
     ver_data["history"].insert(0, {
         "versionCode": cur_vc,
         "versionName": cur_vn,
@@ -157,9 +164,15 @@ if os.path.exists(manifest_file):
 
     if playstore_mode:
         ps_manifest = re.sub(r'\s*<uses-permission\s+android:name="android\.permission\.REQUEST_INSTALL_PACKAGES"\s*/>', '', manifest_content)
-        ps_manifest = re.sub(r'android:targetSdkVersion="\d+"', 'android:targetSdkVersion="35"', ps_manifest)
+        ps_manifest = re.sub(r'android:targetSdkVersion="\d+"', 'android:targetSdkVersion="36"', ps_manifest)
         ps_manifest = re.sub(r'android:versionCode="\d+"', f'android:versionCode="{cur_vc}"', ps_manifest)
         ps_manifest = re.sub(r'android:versionName="[^"]+"', f'android:versionName="{cur_vn}"', ps_manifest)
+        if "REQUEST_INSTALL_PACKAGES" in ps_manifest:
+            print("[HATA] Play manifestinden REQUEST_INSTALL_PACKAGES kaldirilamadi!")
+            sys.exit(1)
+        if 'android:targetSdkVersion="36"' not in ps_manifest:
+            print("[HATA] Play manifestinde targetSdkVersion=36 ayarlanamadi!")
+            sys.exit(1)
         manifest_for_link = "AndroidManifest_playstore.xml"
         ps_m_abs = os.path.join(base_dir, manifest_for_link)
         with open(ps_m_abs, "w", encoding="utf-8") as f:

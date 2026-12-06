@@ -1,14 +1,20 @@
 {
-  "versionCode": 16,
-  "versionName": "1.0.15",
+  "versionCode": 17,
+  "versionName": "1.0.16",
   "appName": "Tam Ekran: Eksiksiz Ana Arayüz",
   "packageName": "com.tamekran.launcher",
-  "apkName": "TamEkran_v1.0.15_vc16.apk",
+  "apkName": "TamEkran_v1.0.16_vc17.apk",
   "releaseDate": "2026-12-06",
   "githubRepo": "devezir/tam-ekran",
   "downloadUrl": "https://github.com/devezir/tam-ekran/releases/latest/download/TamEkran.apk",
-  "changelog": "Tam Ekran v1.0.0: İlk kararlı sürüm. Akordeon ayarlar ve anlık Türkçe arama, V2 tek yazar masaüstü/klasör motoru, tuzlu SHA-256 PIN + LaunchGate, zorunlu SHA-256 OTA güncelleme ve Android 2.2 - 17 tam uyumluluğu.",
+  "changelog": "Dil kapsami TR+EN'e sabitlendi; Play Store targetSdk 36 ve build/test kapilari saglamlastirildi.",
   "history": [
+    {
+      "versionCode": 17,
+      "versionName": "1.0.16",
+      "date": "2026-12-06",
+      "changes": "Dil kapsami TR+EN'e sabitlendi; Play Store targetSdk 36 ve build/test kapilari saglamlastirildi."
+    },
     {
       "versionCode": 16,
       "versionName": "1.0.15",
@@ -106,5 +112,5 @@
       "changes": "Tam Ekran v1.0.0 ilk kararlı sürüm"
     }
   ],
-  "apkSha256": "4746b0d7ea605cac259b265c1917876d415ad224e2b64d4edd700f2d63067312"
+  "apkSha256": "85eb7e40063b61dba45a0c8c677ee7e2f26c277f87868261157474cc36b71d13"
 }
