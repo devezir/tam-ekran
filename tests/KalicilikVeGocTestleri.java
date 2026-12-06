@@ -10,6 +10,7 @@ import com.tamekran.launcher.MasaustuModelDeposu;
 import com.tamekran.launcher.MasaustuYoneticisi;
 import com.tamekran.launcher.PaketDegisimAlicisi;
 import com.tamekran.launcher.UygulamaKilidiYoneticisi;
+import com.tamekran.launcher.WidgetYoneticisi;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -172,6 +173,29 @@ public final class KalicilikVeGocTestleri {
                     CellLayout.suruklemeHedefModuHesapla(false, false, true, true, false, false, false) == CellLayout.HEDEF_ENGELLI);
             d.dogrula("Sürükleme Hedefi: Boş alana bırakma (HEDEF_BOS)",
                     CellLayout.suruklemeHedefModuHesapla(true, false, false, false, false, false, true) == CellLayout.HEDEF_BOS);
+
+            // 5i. Widget seçici gruplama, sıralama ve arama filtresi testleri
+            List<WidgetYoneticisi.EkranAraciOgesi> wOgeler = new ArrayList<WidgetYoneticisi.EkranAraciOgesi>();
+            WidgetYoneticisi.EkranAraciOgesi w1 = new WidgetYoneticisi.EkranAraciOgesi();
+            w1.paketAdi = "com.saat"; w1.uygulamaAdi = "Saat"; w1.aracAdi = "Dijital Saat";
+            WidgetYoneticisi.EkranAraciOgesi w2 = new WidgetYoneticisi.EkranAraciOgesi();
+            w2.paketAdi = "com.saat"; w2.uygulamaAdi = "Saat"; w2.aracAdi = "Analog Saat";
+            WidgetYoneticisi.EkranAraciOgesi w3 = new WidgetYoneticisi.EkranAraciOgesi();
+            w3.paketAdi = "com.hava"; w3.uygulamaAdi = "Hava Durumu"; w3.aracAdi = "Günlük Tahmin";
+            wOgeler.add(w1);
+            wOgeler.add(w2);
+            wOgeler.add(w3);
+
+            List<WidgetYoneticisi.WidgetGrubu> gruplar = WidgetYoneticisi.gruplaVeSirala(wOgeler);
+            d.dogrula("Widget Gruplama: 3 widget 2 uygulama grubunda alfabetik sıralanır (Hava Durumu -> Saat)",
+                    gruplar.size() == 2 && "Hava Durumu".equals(gruplar.get(0).uygulamaAdi)
+                    && "Saat".equals(gruplar.get(1).uygulamaAdi)
+                    && gruplar.get(1).widgetlar.size() == 2
+                    && "Analog Saat".equals(gruplar.get(1).widgetlar.get(0).aracAdi));
+            d.dogrula("Widget Arama Filtresi: Alt widget adıyla (Dijital) uygulama grubunu bulur",
+                    WidgetYoneticisi.filtreleGruplar(gruplar, "dijital").size() == 1);
+            d.dogrula("Widget İçi Filtre: Saat içinde 'analog' 1 sonuç döner",
+                    WidgetYoneticisi.filtreleWidgetlar(gruplar.get(1).widgetlar, "analog").size() == 1);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

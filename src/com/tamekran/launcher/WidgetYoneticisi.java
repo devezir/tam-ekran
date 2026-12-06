@@ -17,12 +17,19 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -32,7 +39,10 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * Tam Ekran - Ekran Aracı (Widget) Entegrasyon Motoru
@@ -66,10 +76,102 @@ public class WidgetYoneticisi {
 
     public static class EkranAraciOgesi {
         public AppWidgetProviderInfo info;
+        public String paketAdi;
         public String uygulamaAdi;
         public String aracAdi;
         public Drawable simge;
         public String boyutMetni;
+    }
+
+    public static class WidgetGrubu {
+        public String paketAdi;
+        public String uygulamaAdi;
+        public Drawable simge;
+        public final List<EkranAraciOgesi> widgetlar = new ArrayList<EkranAraciOgesi>();
+    }
+
+    /**
+     * Ekran araçlarını uygulama/paket bazında gruplar; her grubun içini ve grupları alfabetik sıralar.
+     */
+    public static List<WidgetGrubu> gruplaVeSirala(List<EkranAraciOgesi> ogeler) {
+        Map<String, WidgetGrubu> harita = new LinkedHashMap<String, WidgetGrubu>();
+        if (ogeler != null) {
+            for (EkranAraciOgesi oge : ogeler) {
+                if (oge == null) continue;
+                String anahtar = (oge.paketAdi != null && oge.paketAdi.trim().length() > 0)
+                        ? oge.paketAdi
+                        : (oge.uygulamaAdi != null ? oge.uygulamaAdi : "");
+                WidgetGrubu grup = harita.get(anahtar);
+                if (grup == null) {
+                    grup = new WidgetGrubu();
+                    grup.paketAdi = anahtar;
+                    grup.uygulamaAdi = oge.uygulamaAdi != null ? oge.uygulamaAdi : anahtar;
+                    grup.simge = oge.simge;
+                    harita.put(anahtar, grup);
+                }
+                grup.widgetlar.add(oge);
+            }
+        }
+        List<WidgetGrubu> sonuc = new ArrayList<WidgetGrubu>(harita.values());
+        for (WidgetGrubu g : sonuc) {
+            Collections.sort(g.widgetlar, new Comparator<EkranAraciOgesi>() {
+                @Override
+                public int compare(EkranAraciOgesi o1, EkranAraciOgesi o2) {
+                    String a1 = o1.aracAdi != null ? o1.aracAdi : "";
+                    String a2 = o2.aracAdi != null ? o2.aracAdi : "";
+                    return a1.compareToIgnoreCase(a2);
+                }
+            });
+        }
+        Collections.sort(sonuc, new Comparator<WidgetGrubu>() {
+            @Override
+            public int compare(WidgetGrubu g1, WidgetGrubu g2) {
+                String u1 = g1.uygulamaAdi != null ? g1.uygulamaAdi : "";
+                String u2 = g2.uygulamaAdi != null ? g2.uygulamaAdi : "";
+                return u1.compareToIgnoreCase(u2);
+            }
+        });
+        return sonuc;
+    }
+
+    public static List<WidgetGrubu> filtreleGruplar(List<WidgetGrubu> gruplar, String sorgu) {
+        List<WidgetGrubu> sonuc = new ArrayList<WidgetGrubu>();
+        if (gruplar == null) return sonuc;
+        String q = sorgu != null ? sorgu.trim().toLowerCase(Locale.getDefault()) : "";
+        if (q.length() == 0) {
+            sonuc.addAll(gruplar);
+            return sonuc;
+        }
+        for (WidgetGrubu g : gruplar) {
+            if (g == null) continue;
+            if (g.uygulamaAdi != null && g.uygulamaAdi.toLowerCase(Locale.getDefault()).contains(q)) {
+                sonuc.add(g);
+                continue;
+            }
+            for (EkranAraciOgesi oge : g.widgetlar) {
+                if (oge.aracAdi != null && oge.aracAdi.toLowerCase(Locale.getDefault()).contains(q)) {
+                    sonuc.add(g);
+                    break;
+                }
+            }
+        }
+        return sonuc;
+    }
+
+    public static List<EkranAraciOgesi> filtreleWidgetlar(List<EkranAraciOgesi> widgetlar, String sorgu) {
+        List<EkranAraciOgesi> sonuc = new ArrayList<EkranAraciOgesi>();
+        if (widgetlar == null) return sonuc;
+        String q = sorgu != null ? sorgu.trim().toLowerCase(Locale.getDefault()) : "";
+        if (q.length() == 0) {
+            sonuc.addAll(widgetlar);
+            return sonuc;
+        }
+        for (EkranAraciOgesi oge : widgetlar) {
+            if (oge != null && oge.aracAdi != null && oge.aracAdi.toLowerCase(Locale.getDefault()).contains(q)) {
+                sonuc.add(oge);
+            }
+        }
+        return sonuc;
     }
 
     private Context context;
@@ -193,6 +295,7 @@ public class WidgetYoneticisi {
                 }
             }
 
+            oge.paketAdi = info.provider.getPackageName();
             oge.uygulamaAdi = appName;
             oge.simge = appIcon;
 
@@ -221,24 +324,72 @@ public class WidgetYoneticisi {
             liste.add(oge);
         }
 
-        Collections.sort(liste, new Comparator<EkranAraciOgesi>() {
-            @Override
-            public int compare(EkranAraciOgesi o1, EkranAraciOgesi o2) {
-                int c = o1.uygulamaAdi.compareToIgnoreCase(o2.uygulamaAdi);
-                if (c != 0) return c;
-                return o1.aracAdi.compareToIgnoreCase(o2.aracAdi);
-            }
-        });
+        final List<WidgetGrubu> tumGruplar = gruplaVeSirala(liste);
+        final List<WidgetGrubu> gorunenGruplar = new ArrayList<WidgetGrubu>(tumGruplar);
+        final List<EkranAraciOgesi> gorunenWidgetlar = new ArrayList<EkranAraciOgesi>();
+        final WidgetGrubu[] seciliGrup = new WidgetGrubu[1];
 
-        BaseAdapter adapter = new BaseAdapter() {
+        int pad16 = ArayuzYardimcisi.dpToPx(activity, 16);
+        int pad8 = ArayuzYardimcisi.dpToPx(activity, 8);
+        LinearLayout kok = new LinearLayout(activity);
+        kok.setOrientation(LinearLayout.VERTICAL);
+        kok.setBackgroundColor(activity.getResources().getColor(R.color.renk_panel));
+        kok.setPadding(pad16, pad16, pad16, pad16);
+
+        final TextView yaziBaslik = new TextView(activity);
+        yaziBaslik.setText("Ekran Aracı Seçin (" + tumGruplar.size() + " uygulama)");
+        yaziBaslik.setTextSize(17);
+        yaziBaslik.setTypeface(null, Typeface.BOLD);
+        yaziBaslik.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
+        yaziBaslik.setPadding(0, 0, 0, pad8);
+        kok.addView(yaziBaslik);
+
+        final EditText girdiAra = new EditText(activity);
+        girdiAra.setHint("Uygulama veya widget ara...");
+        girdiAra.setHintTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+        girdiAra.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
+        girdiAra.setTextSize(14);
+        girdiAra.setSingleLine(true);
+        girdiAra.setBackgroundResource(R.drawable.arama_arkaplan);
+        int minH = activity.getResources().getDimensionPixelSize(R.dimen.buton_min_yukseklik);
+        girdiAra.setMinimumHeight(minH);
+        girdiAra.setPadding(pad16, pad8, pad16, pad8);
+        LinearLayout.LayoutParams lpAra = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpAra.bottomMargin = pad8;
+        girdiAra.setLayoutParams(lpAra);
+        kok.addView(girdiAra);
+
+        final ListView listeGorunumu = new ListView(activity);
+        listeGorunumu.setDivider(new android.graphics.drawable.ColorDrawable(
+                activity.getResources().getColor(R.color.renk_ayirici)));
+        listeGorunumu.setDividerHeight(1);
+        int listeYukseklik = Math.min(
+                ArayuzYardimcisi.dpToPx(activity, 360),
+                (int) (activity.getResources().getDisplayMetrics().heightPixels * 0.52f));
+        LinearLayout.LayoutParams lpListe = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, listeYukseklik);
+        lpListe.bottomMargin = pad8;
+        listeGorunumu.setLayoutParams(lpListe);
+        kok.addView(listeGorunumu);
+
+        AkisSatiriLayout altBar = new AkisSatiriLayout(activity);
+        final Button btnGeri = ArayuzYardimcisi.dugmeOlustur(activity, "← Uygulamalar", R.color.renk_vurgu, false);
+        btnGeri.setVisibility(View.GONE);
+        altBar.addView(btnGeri);
+        Button btnIptal = ArayuzYardimcisi.dugmeOlustur(activity, activity.getString(R.string.iptal), R.color.renk_yazi_ikincil, false);
+        altBar.addView(btnIptal);
+        kok.addView(altBar);
+
+        final BaseAdapter adapter = new BaseAdapter() {
             @Override
             public int getCount() {
-                return liste.size();
+                return seciliGrup[0] == null ? gorunenGruplar.size() : gorunenWidgetlar.size();
             }
 
             @Override
             public Object getItem(int position) {
-                return liste.get(position);
+                return seciliGrup[0] == null ? gorunenGruplar.get(position) : gorunenWidgetlar.get(position);
             }
 
             @Override
@@ -252,6 +403,7 @@ public class WidgetYoneticisi {
                 ImageView simgeView;
                 TextView baslikView;
                 TextView altBaslikView;
+                TextView okView;
 
                 if (convertView == null) {
                     layout = new LinearLayout(activity);
@@ -259,7 +411,7 @@ public class WidgetYoneticisi {
                     layout.setGravity(Gravity.CENTER_VERTICAL);
                     int p12 = ArayuzYardimcisi.dpToPx(activity, 12);
                     int p8 = ArayuzYardimcisi.dpToPx(activity, 8);
-                    layout.setPadding(p12, p8, p12, p8);
+                    layout.setPadding(p8, p8, p8, p8);
 
                     simgeView = new ImageView(activity);
                     int s40 = ArayuzYardimcisi.dpToPx(activity, 40);
@@ -271,52 +423,138 @@ public class WidgetYoneticisi {
 
                     LinearLayout metinKutusu = new LinearLayout(activity);
                     metinKutusu.setOrientation(LinearLayout.VERTICAL);
-                    LinearLayout.LayoutParams lpMetin = new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f
-                    );
-                    metinKutusu.setLayoutParams(lpMetin);
+                    metinKutusu.setLayoutParams(new LinearLayout.LayoutParams(
+                            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f));
 
                     baslikView = new TextView(activity);
                     baslikView.setTextSize(15);
                     baslikView.setTypeface(null, Typeface.BOLD);
+                    baslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ana));
                     metinKutusu.addView(baslikView);
 
                     altBaslikView = new TextView(activity);
                     altBaslikView.setTextSize(12);
-                    altBaslikView.setTextColor(0xFF888888);
                     metinKutusu.addView(altBaslikView);
-
                     layout.addView(metinKutusu);
 
-                    layout.setTag(new View[]{simgeView, baslikView, altBaslikView});
+                    okView = new TextView(activity);
+                    okView.setText("›");
+                    okView.setTextSize(20);
+                    okView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+                    okView.setPadding(p8, 0, 0, 0);
+                    layout.addView(okView);
+
+                    layout.setTag(new View[]{simgeView, baslikView, altBaslikView, okView});
                 } else {
                     layout = (LinearLayout) convertView;
                     View[] tag = (View[]) layout.getTag();
                     simgeView = (ImageView) tag[0];
                     baslikView = (TextView) tag[1];
                     altBaslikView = (TextView) tag[2];
+                    okView = (TextView) tag[3];
                 }
 
-                EkranAraciOgesi item = liste.get(position);
-                simgeView.setImageDrawable(item.simge);
-                baslikView.setText(item.aracAdi + " (" + item.boyutMetni + ")");
-                altBaslikView.setText(item.uygulamaAdi);
-
+                if (seciliGrup[0] == null) {
+                    WidgetGrubu grup = gorunenGruplar.get(position);
+                    simgeView.setImageDrawable(grup.simge);
+                    baslikView.setText(grup.uygulamaAdi);
+                    altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_yazi_ikincil));
+                    altBaslikView.setText(grup.widgetlar.size() + " ekran aracı");
+                    okView.setVisibility(View.VISIBLE);
+                } else {
+                    EkranAraciOgesi item = gorunenWidgetlar.get(position);
+                    simgeView.setImageDrawable(item.simge);
+                    baslikView.setText(item.aracAdi);
+                    altBaslikView.setTextColor(activity.getResources().getColor(R.color.renk_vurgu));
+                    altBaslikView.setText("Boyut: " + item.boyutMetni);
+                    okView.setVisibility(View.GONE);
+                }
                 return layout;
             }
         };
+        listeGorunumu.setAdapter(adapter);
 
-        new AlertDialog.Builder(activity)
-            .setTitle("Ekran Aracı Seçin (" + liste.size() + ")")
-            .setAdapter(adapter, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    EkranAraciOgesi secilen = liste.get(which);
+        final Runnable listeyiYenile = new Runnable() {
+            @Override
+            public void run() {
+                String sorgu = girdiAra.getText() != null ? girdiAra.getText().toString() : "";
+                if (seciliGrup[0] == null) {
+                    gorunenGruplar.clear();
+                    gorunenGruplar.addAll(filtreleGruplar(tumGruplar, sorgu));
+                    yaziBaslik.setText("Ekran Aracı Seçin (" + gorunenGruplar.size() + " uygulama)");
+                    btnGeri.setVisibility(View.GONE);
+                } else {
+                    gorunenWidgetlar.clear();
+                    gorunenWidgetlar.addAll(filtreleWidgetlar(seciliGrup[0].widgetlar, sorgu));
+                    yaziBaslik.setText(seciliGrup[0].uygulamaAdi + " (" + gorunenWidgetlar.size() + ")");
+                    btnGeri.setVisibility(View.VISIBLE);
+                }
+                adapter.notifyDataSetChanged();
+            }
+        };
+
+        girdiAra.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                listeyiYenile.run();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+
+        final AlertDialog diyalog = new AlertDialog.Builder(activity)
+                .setView(kok)
+                .create();
+
+        btnGeri.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                seciliGrup[0] = null;
+                girdiAra.setText("");
+                listeyiYenile.run();
+            }
+        });
+
+        btnIptal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                diyalog.dismiss();
+            }
+        });
+
+        diyalog.setOnKeyListener(new DialogInterface.OnKeyListener() {
+            @Override
+            public boolean onKey(DialogInterface dialog, int keyCode, KeyEvent event) {
+                if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP && seciliGrup[0] != null) {
+                    seciliGrup[0] = null;
+                    girdiAra.setText("");
+                    listeyiYenile.run();
+                    return true;
+                }
+                return false;
+            }
+        });
+
+        listeGorunumu.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                if (seciliGrup[0] == null) {
+                    seciliGrup[0] = gorunenGruplar.get(position);
+                    girdiAra.setText("");
+                    listeyiYenile.run();
+                } else {
+                    EkranAraciOgesi secilen = gorunenWidgetlar.get(position);
+                    diyalog.dismiss();
                     ekranAraciSecildi(activity, secilen.info, sayfa, dinleyici);
                 }
-            })
-            .setNegativeButton(R.string.iptal, null)
-            .show();
+            }
+        });
+
+        diyalog.show();
     }
 
     private void ekranAraciSecildi(final Activity activity, final AppWidgetProviderInfo info, final int sayfa, final WidgetIslemDinleyici dinleyici) {
