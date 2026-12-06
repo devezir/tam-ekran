@@ -33,6 +33,7 @@ public class SuruklemeKontrolcusu {
     private final Activity aktivite;
     private int mevcutDurum = LauncherDurumu.NORMAL;
     private SuruklemeVerisi aktifVeri;
+    private View gizlenenKaynakView;
     private SuruklemeDinleyicisi dinleyici;
 
     // Arayüz Görünümleri
@@ -79,6 +80,11 @@ public class SuruklemeKontrolcusu {
         return aktifVeri;
     }
 
+    public static boolean kaynakGorunumuGizlenmeliMi(int kaynakTuru) {
+        return kaynakTuru == SuruklemeVerisi.KAYNAK_MASAUSTU
+                || kaynakTuru == SuruklemeVerisi.KAYNAK_DOCK;
+    }
+
     /**
      * Sürükleme oturumunu resmi olarak başlatır (Spring-Loaded Moduna Geçiş)
      */
@@ -103,9 +109,12 @@ public class SuruklemeKontrolcusu {
             workspace.animate().scaleX(0.94f).scaleY(0.94f).setDuration(220).start();
         }
 
-        // Android Çekirdek Drag Motorunu Başlat
+        // Android Çekirdek Drag Motorunu Başlat (gölge çizildikten sonra eski yeri gizle)
         boolean basari = SurukleBirakYardimcisi.suruklemeyiBaslat(kaynakView, veri);
-        if (!basari) {
+        if (basari && kaynakGorunumuGizlenmeliMi(veri.kaynakTuru)) {
+            this.gizlenenKaynakView = kaynakView;
+            kaynakView.setVisibility(View.INVISIBLE);
+        } else if (!basari) {
             suruklemeBitti();
         }
         return basari;
@@ -117,6 +126,11 @@ public class SuruklemeKontrolcusu {
     public void suruklemeBitti() {
         this.mevcutDurum = LauncherDurumu.NORMAL;
         this.aktifVeri = null;
+
+        if (gizlenenKaynakView != null) {
+            gizlenenKaynakView.setVisibility(View.VISIBLE);
+            gizlenenKaynakView = null;
+        }
 
         // Masaüstü Ölçeğini Normale Getir
         if (workspace != null && Build.VERSION.SDK_INT >= 11) {

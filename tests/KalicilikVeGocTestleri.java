@@ -9,6 +9,8 @@ import com.tamekran.launcher.MasaustuKaydi;
 import com.tamekran.launcher.MasaustuModelDeposu;
 import com.tamekran.launcher.MasaustuYoneticisi;
 import com.tamekran.launcher.PaketDegisimAlicisi;
+import com.tamekran.launcher.SuruklemeKontrolcusu;
+import com.tamekran.launcher.SuruklemeVerisi;
 import com.tamekran.launcher.UygulamaKilidiYoneticisi;
 import com.tamekran.launcher.WidgetYoneticisi;
 
@@ -196,6 +198,12 @@ public final class KalicilikVeGocTestleri {
                     WidgetYoneticisi.filtreleGruplar(gruplar, "dijital").size() == 1);
             d.dogrula("Widget İçi Filtre: Saat içinde 'analog' 1 sonuç döner",
                     WidgetYoneticisi.filtreleWidgetlar(gruplar.get(1).widgetlar, "analog").size() == 1);
+
+            // 5j. Sürükleme kaldırma kuralı (Masaüstü/Dock gizlenir, Çekmece gizlenmez)
+            d.dogrula("Sürükleme Kaldırma: Masaüstü ve Dock kaynağı gizlenir, Çekmece gizlenmez",
+                    SuruklemeKontrolcusu.kaynakGorunumuGizlenmeliMi(SuruklemeVerisi.KAYNAK_MASAUSTU)
+                    && SuruklemeKontrolcusu.kaynakGorunumuGizlenmeliMi(SuruklemeVerisi.KAYNAK_DOCK)
+                    && !SuruklemeKontrolcusu.kaynakGorunumuGizlenmeliMi(SuruklemeVerisi.KAYNAK_CEKMECE));
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

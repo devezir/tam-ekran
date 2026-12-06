@@ -16,6 +16,7 @@ import android.view.View;
 public class SurukleBirakYardimcisi {
 
     public static class SimgeGolgesi extends View.DragShadowBuilder {
+        private static final float KALDIRMA_OLCEGI = 1.08f;
         private Drawable simge;
 
         public SimgeGolgesi(View gorunum, Drawable simge) {
@@ -27,12 +28,16 @@ public class SurukleBirakYardimcisi {
         public void onProvideShadowMetrics(Point size, Point touch) {
             int genislik = getView() != null && getView().getWidth() > 0 ? getView().getWidth() : 120;
             int yukseklik = getView() != null && getView().getHeight() > 0 ? getView().getHeight() : 120;
-            size.set(genislik, yukseklik);
-            touch.set(genislik / 2, yukseklik / 2);
+            int olcekliW = Math.round(genislik * KALDIRMA_OLCEGI);
+            int olcekliH = Math.round(yukseklik * KALDIRMA_OLCEGI);
+            size.set(olcekliW, olcekliH);
+            touch.set(olcekliW / 2, olcekliH / 2);
         }
 
         @Override
         public void onDrawShadow(Canvas canvas) {
+            canvas.save();
+            canvas.scale(KALDIRMA_OLCEGI, KALDIRMA_OLCEGI);
             try {
                 if (getView() != null) {
                     getView().draw(canvas);
@@ -40,6 +45,8 @@ public class SurukleBirakYardimcisi {
                 }
             } catch (Throwable t) {
                 LauncherLog.d("SurukleBirak", "onDrawShadow view draw basarisiz: " + t.getMessage());
+            } finally {
+                canvas.restore();
             }
             if (simge != null && getView() != null) {
                 int w = getView().getWidth();
