@@ -84,6 +84,7 @@ public class MasaustuKaydi {
         if (bilesenKimligi.startsWith("klasor:")) return TUR_KLASOR;
         if (bilesenKimligi.startsWith("kisayol:")) return TUR_KISAYOL;
         if (bilesenKimligi.startsWith("arac:")) return TUR_ARAC;
+        if (bilesenKimligi.startsWith("widget:")) return TUR_WIDGET;
         return TUR_UYGULAMA;
     }
 

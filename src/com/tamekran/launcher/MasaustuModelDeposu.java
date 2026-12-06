@@ -906,7 +906,7 @@ public class MasaustuModelDeposu {
         return null;
     }
 
-    private interface ModelMutasyonu {
+    public interface ModelMutasyonu {
         boolean uygula(ModelDurumu durum);
     }
 
@@ -914,7 +914,7 @@ public class MasaustuModelDeposu {
         String uygula(ModelDurumu durum);
     }
 
-    private static boolean modelMutasyonuCalistir(Context context, ModelMutasyonu islem) {
+    public static boolean modelMutasyonuCalistir(Context context, ModelMutasyonu islem) {
         if (context == null || islem == null) return false;
         synchronized (MODEL_KILIDI) {
             ModelDurumu durum = yukle(context);

@@ -204,6 +204,10 @@ public final class KalicilikVeGocTestleri {
                     SuruklemeKontrolcusu.kaynakGorunumuGizlenmeliMi(SuruklemeVerisi.KAYNAK_MASAUSTU)
                     && SuruklemeKontrolcusu.kaynakGorunumuGizlenmeliMi(SuruklemeVerisi.KAYNAK_DOCK)
                     && !SuruklemeKontrolcusu.kaynakGorunumuGizlenmeliMi(SuruklemeVerisi.KAYNAK_CEKMECE));
+
+            // 5k. Sistem widget'ları (widget:<id>) TUR_WIDGET olarak tanınır
+            d.dogrula("Widget Izgara Modeli: widget:42 TUR_WIDGET olarak tanınır",
+                    MasaustuKaydi.turBelirle("widget:42") == MasaustuKaydi.TUR_WIDGET);
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

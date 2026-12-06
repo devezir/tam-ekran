@@ -25,6 +25,7 @@ public class MasaustuGorunumKontrolcusu {
     private final LinearLayout kapsayiciSayfaNoktalari;
     private final List<UygulamaBilgisi> tumUygulamalarListesi;
     private final List<CellLayout> sayfaCellLayoutlari = new ArrayList<CellLayout>();
+    private WidgetYoneticisi aktifWidgetYoneticisi;
 
     public MasaustuGorunumKontrolcusu(
             AnaEkranActivity aktivite,
@@ -269,49 +270,32 @@ public class MasaustuGorunumKontrolcusu {
                 ViewGroup.LayoutParams.MATCH_PARENT
             ));
 
-            LinearLayout widgetKapsayici = new LinearLayout(aktivite);
-            widgetKapsayici.setOrientation(LinearLayout.VERTICAL);
-            widgetKapsayici.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ));
-
-            if (widgetYoneticisi != null) {
-                List<WidgetYoneticisi.WidgetKaydi> widgetler = widgetYoneticisi.getSayfaWidgetleri(sayfaNo);
-                if (!widgetler.isEmpty()) {
-                    for (WidgetYoneticisi.WidgetKaydi wk : widgetler) {
-                        View wView = widgetYoneticisi.widgetGorunumuOlustur(aktivite, wk.widgetId, new WidgetYoneticisi.WidgetIslemDinleyici() {
-                            @Override
-                            public void onWidgetlerGuncellendi() {
-                                masaustuSayfalariniTazele();
-                            }
-                        });
-                        if (wView != null) {
-                            widgetKapsayici.addView(wView);
-                        }
-                    }
-                }
-            }
-
-            if (widgetKapsayici.getChildCount() > 0) {
-                sayfaKapsayici.addView(widgetKapsayici);
-            }
+        this.aktifWidgetYoneticisi = widgetYoneticisi;
+        if (widgetYoneticisi != null) {
+            widgetYoneticisi.migreEt(aktivite);
+        }
 
             CellLayout cl = new CellLayout(aktivite);
             cl.setGridBoyutu(sutun, satir);
-            cl.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                0,
-                1.0f
-            ));
             int dp6 = ArayuzYardimcisi.dpToPx(aktivite, 6);
             cl.setPadding(dp6, dp6, dp6, dp6);
 
             MasaustuModelDeposu.ModelDurumu model = MasaustuModelDeposu.yukle(aktivite);
             sayfaCellLayoutDoldur(cl, sayfaNo, model.sayfaOgeleri(sayfaNo), tumKlasorler, sutun, satir);
 
+            android.widget.FrameLayout clKapsayici = new android.widget.FrameLayout(aktivite);
+            clKapsayici.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                1.0f
+            ));
+            clKapsayici.addView(cl, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            ));
+
             sayfaCellLayoutlari.add(cl);
-            sayfaKapsayici.addView(cl);
+            sayfaKapsayici.addView(clKapsayici);
             masaustuSayfaliGorunum.addView(sayfaKapsayici);
         }
 
@@ -338,6 +322,28 @@ public class MasaustuGorunumKontrolcusu {
                 if (HizliAraclarYoneticisi.ARAC_SERIT_GUC.equals(oge.bilesenKimligi)
                         || HizliAraclarYoneticisi.ARAC_SERIT_ARAMA.equals(oge.bilesenKimligi)) {
                     seritGorunumuBagla(cl, sayfaNo, oge);
+                    continue;
+                }
+
+                if (oge.bilesenKimligi.startsWith("widget:") && aktifWidgetYoneticisi != null) {
+                    try {
+                        int widgetId = Integer.parseInt(oge.bilesenKimligi.substring("widget:".length()));
+                        View wView = aktifWidgetYoneticisi.widgetGorunumuOlustur(
+                                aktivite, widgetId, oge, sayfaNo, cl, null,
+                                new WidgetYoneticisi.WidgetIslemDinleyici() {
+                                    @Override
+                                    public void onWidgetlerGuncellendi() {
+                                        masaustuSayfalariniTazele();
+                                    }
+                                });
+                        if (wView != null) {
+                            CellLayout.LayoutParams wlp = new CellLayout.LayoutParams(
+                                    oge.cellX, oge.cellY, oge.spanX, oge.spanY);
+                            cl.addView(wView, wlp);
+                        }
+                    } catch (Throwable t) {
+                        LauncherLog.d("MasaustuGorunum", "Widget gorunumu baglanamadi: " + t.getMessage());
+                    }
                     continue;
                 }
 
