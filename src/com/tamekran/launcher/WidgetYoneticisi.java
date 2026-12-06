@@ -706,7 +706,22 @@ public class WidgetYoneticisi {
             };
 
             if (hostView instanceof TamEkranWidgetHostView) {
-                ((TamEkranWidgetHostView) hostView).setUzunBasmaDinleyicisi(uzunBasma);
+                TamEkranWidgetHostView teView = (TamEkranWidgetHostView) hostView;
+                teView.setUzunBasmaDinleyicisi(uzunBasma);
+                teView.setSuruklemeBaslatGorevi(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (ArayuzYardimcisi.kilitliMiVeUyar(activity)) return;
+                        if (activity instanceof AnaEkranActivity && kayit != null) {
+                            String etiket = (info.label != null && info.label.trim().length() > 0) ? info.label : "Ekran Aracı";
+                            UygulamaBilgisi wApp = new UygulamaBilgisi(etiket, "widget:" + widgetId, null, (Drawable) null);
+                            SuruklemeVerisi veri = new SuruklemeVerisi(
+                                    wApp, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, kayit.cellX, kayit.cellY, kayit.spanX, kayit.spanY)
+                                    .withItemId(kayit.id);
+                            ((AnaEkranActivity) activity).suruklemeBaslat(hostView, veri);
+                        }
+                    }
+                });
             } else {
                 hostView.setOnLongClickListener(uzunBasma);
             }
@@ -745,13 +760,11 @@ public class WidgetYoneticisi {
         kok.addView(baslik);
 
         AkisSatiriLayout aksiyonBar = new AkisSatiriLayout(activity);
-        Button btnTasi = ArayuzYardimcisi.dugmeOlustur(activity, "✋ Taşı", R.color.renk_vurgu, false);
-        aksiyonBar.addView(btnTasi);
 
         boolean boyutlanabilir = info == null || info.resizeMode != AppWidgetProviderInfo.RESIZE_NONE;
         Button btnBoyut = null;
         if (boyutlanabilir && cl != null && cl.getParent() instanceof ViewGroup) {
-            btnBoyut = ArayuzYardimcisi.dugmeOlustur(activity, "⤢ Boyutlandır", R.color.renk_yazi_ana, false);
+            btnBoyut = ArayuzYardimcisi.dugmeOlustur(activity, "⤢ Boyutlandır", R.color.renk_vurgu, false);
             aksiyonBar.addView(btnBoyut);
         }
 
@@ -764,20 +777,6 @@ public class WidgetYoneticisi {
         kok.addView(aksiyonBar);
 
         final AlertDialog diyalog = new AlertDialog.Builder(activity).setView(kok).create();
-
-        btnTasi.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                diyalog.dismiss();
-                if (suruklemeKontrolcusu != null && kayit != null) {
-                    UygulamaBilgisi wApp = new UygulamaBilgisi(etiket, "widget:" + widgetId, null, (Drawable) null);
-                    SuruklemeVerisi veri = new SuruklemeVerisi(
-                            wApp, SuruklemeVerisi.KAYNAK_MASAUSTU, sayfa, kayit.cellX, kayit.cellY, kayit.spanX, kayit.spanY)
-                            .withItemId(kayit.id);
-                    suruklemeKontrolcusu.suruklemeBaslat(hostView, veri);
-                }
-            }
-        });
 
         if (btnBoyut != null) {
             btnBoyut.setOnClickListener(new View.OnClickListener() {
