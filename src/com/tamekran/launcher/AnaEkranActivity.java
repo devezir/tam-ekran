@@ -56,6 +56,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class AnaEkranActivity extends Activity implements BildirimDinleyiciServisi.BildirimGuncellemeDinleyicisi {
 
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DilYoneticisi.uygula(newBase));
+    }
+
     private View kokDuzeni;
     private SayfaliMasaustuGorunumu masaustuSayfaliGorunum;
     private LinearLayout kapsayiciSayfaNoktalari;
@@ -138,10 +143,12 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     // Android Widget Motoru
     private WidgetYoneticisi widgetYoneticisi;
     private SallamaAlgilayici sallamaAlgilayici;
+    private String olusturmaDilKodu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        olusturmaDilKodu = DilYoneticisi.getSeciliDilKodu(this);
         setContentView(R.layout.activity_ana_ekran);
 
         simgeMotoru = new SimgePaketiYoneticisi(this);
@@ -599,6 +606,9 @@ public class AnaEkranActivity extends Activity implements BildirimDinleyiciServi
     @Override
     protected void onResume() {
         super.onResume();
+        if (DilYoneticisi.gerekirseYenidenOlustur(this, olusturmaDilKodu)) {
+            return;
+        }
         SharedPreferences ayarlar = AyarBankasi.getAyarlar(this);
 
         // 1. Gerçek Tam Ekran ve Edge-to-Edge Kontrolü

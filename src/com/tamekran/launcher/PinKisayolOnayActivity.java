@@ -1,6 +1,7 @@
 package com.tamekran.launcher;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
@@ -12,6 +13,11 @@ import android.os.Bundle;
  * yasatmadan aninda kabul eder ve masaustune ekler.
  */
 public class PinKisayolOnayActivity extends Activity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DilYoneticisi.uygula(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

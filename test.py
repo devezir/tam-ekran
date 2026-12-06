@@ -96,12 +96,58 @@ def run_static_guards():
     except Exception as e:
         hatalar.append(f"[version.json Okuma Hatasi] {e}")
 
+    # 4. Dil dosyalari: anahtar/placeholder paritesi ve cevrilmemis metin denetimi
+    def dil_sozlugu(dosya):
+        with open(dosya, "r", encoding="utf-8", errors="replace") as f:
+            icerik = f.read()
+        return {
+            m.group(1): m.group(2)
+            for m in re.finditer(r'<string\s+name="([^"]+)"[^>]*>(.*?)</string>', icerik, re.S)
+        }
+
+    tr_sozluk = dil_sozlugu(os.path.join(base_dir, "res", "values", "strings.xml"))
+    # Marka adi ve e-posta gibi cevrilmesi gerekmeyen anahtarlar
+    ceviri_muaf = {"uygulama_adi", "destek_eposta"}
+    dil_klasorleri = sorted(
+        d for d in glob.glob(os.path.join(base_dir, "res", "values-*")) if os.path.isdir(d)
+    )
+    for klasor in dil_klasorleri:
+        dil = os.path.basename(klasor)[len("values-"):]
+        dosya = os.path.join(klasor, "strings.xml")
+        if not os.path.exists(dosya):
+            hatalar.append(f"[Dil Dosyasi Eksik] {os.path.relpath(dosya, base_dir)}")
+            continue
+        dil_sozluk = dil_sozlugu(dosya)
+        eksik = sorted(set(tr_sozluk) - set(dil_sozluk))
+        fazla = sorted(set(dil_sozluk) - set(tr_sozluk))
+        if eksik:
+            hatalar.append(f"[Dil Anahtari Eksik] values-{dil}: {', '.join(eksik[:5])}")
+        if fazla:
+            hatalar.append(f"[Dil Anahtari Fazla] values-{dil}: {', '.join(fazla[:5])}")
+
+        for anahtar in sorted(set(tr_sozluk) & set(dil_sozluk)):
+            tr_ph = sorted(re.findall(r'%\d*\$?[sd]', tr_sozluk[anahtar]))
+            dil_ph = sorted(re.findall(r'%\d*\$?[sd]', dil_sozluk[anahtar]))
+            if tr_ph != dil_ph:
+                hatalar.append(f"[Dil Placeholder Uyumsuz] values-{dil}:{anahtar}")
+
+        cevrilmemis = sorted(
+            a for a in set(tr_sozluk) & set(dil_sozluk)
+            if a not in ceviri_muaf
+            and dil_sozluk[a].strip() == tr_sozluk[a].strip()
+        )
+        if cevrilmemis:
+            hatalar.append(
+                f"[Cevrilmemis Metin] values-{dil}: {', '.join(cevrilmemis[:5])} "
+                f"({len(cevrilmemis)} anahtar)"
+            )
+
     if hatalar:
         print("[!] STATIK MIMARI GUARD HATALARI:")
         for h in hatalar:
             print("  -", h)
         sys.exit(1)
-    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json).")
+    print("[*] Statik mimari guard kontrolleri gecti (UI Felsefesi + Kor Catch + version.json + Dil).")
 
 
 run_static_guards()

@@ -103,6 +103,10 @@ public class GuncellemeYoneticisi {
      */
     public static void guncellemeleriDenetle(final Activity activity, final DurumDinleyici dinleyici) {
         if (activity == null || activity.isFinishing()) return;
+        if (OzellikBayraklari.PLAY_STORE_MODU) {
+            LauncherLog.d("GuncellemeYoneticisi", "Play Store modunda OTA denetimi atlandi");
+            return;
+        }
 
         // 1. ADIM: Bilinmeyen Kaynaklar İzni Kontrolü
         if (!bilinmeyenKaynaklarIzniVarMi(activity)) {

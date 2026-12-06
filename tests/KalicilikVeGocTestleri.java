@@ -2,6 +2,7 @@ package tests;
 
 import com.tamekran.launcher.AyarBankasi;
 import com.tamekran.launcher.CellLayout;
+import com.tamekran.launcher.DilYoneticisi;
 import com.tamekran.launcher.DockYoneticisi;
 import com.tamekran.launcher.KlasorKapakYoneticisi;
 import com.tamekran.launcher.MasaustuButunlukDenetleyici;
@@ -208,6 +209,14 @@ public final class KalicilikVeGocTestleri {
             // 5k. Sistem widget'ları (widget:<id>) TUR_WIDGET olarak tanınır
             d.dogrula("Widget Izgara Modeli: widget:42 TUR_WIDGET olarak tanınır",
                     MasaustuKaydi.turBelirle("widget:42") == MasaustuKaydi.TUR_WIDGET);
+
+            // 5l. DilYoneticisi: yayın kapsamı Sistem + TR + EN (diğerleri docs/i18n-wip'te)
+            d.dogrula("DilYoneticisi: 3 seçenek (Sistem + TR + EN) ve Locale dönüşümü doğru",
+                    DilYoneticisi.DIL_KODLARI.length == 3
+                    && "en".equals(DilYoneticisi.localeOlustur("en").getLanguage())
+                    && "tr".equals(DilYoneticisi.localeOlustur("tr").getLanguage())
+                    && DilYoneticisi.localeOlustur("") == null
+                    && "Sistem Dili (Otomatik)".equals(DilYoneticisi.getDilAdi("bilinmeyen")));
         } finally {
             AyarBankasi.setTestSaglayici(null);
             diziniSil(geciciKlasor);

@@ -1,7 +1,7 @@
 # Tam Ekran — Mimari ve Davranış Spesifikasyonu (SPEC)
 
 **Sürüm Hedefi:** `v1.0.0` (Saf Java, sıfır harici kütüphane bağımlılığı)  
-**Ana Dil:** Türkçe (`res/values/strings.xml`) — İngilizce yerelleştirme (`res/values-en/strings.xml`) tam pariteyle korunur  
+**Ana Dil:** Türkçe (`res/values/strings.xml`) — İngilizce yerelleştirme (`res/values-en/strings.xml`) tam pariteyle korunur. Diğer dil taslakları tamamlanana kadar `docs/i18n-wip/` altında derleme dışında tutulur; `test.py` dil guard'ı eksik/fazla anahtar, placeholder uyumsuzluğu ve çevrilmemiş metinleri reddeder.
 **Temel İlke:** Gradle olmadan hızlı (`aapt2` + `javac` + `d8` + `uber-apk-signer`), tüy gibi hafif (~486 KB), modüler ve veri kaybına kapalı (fail-closed) Android başlatıcısı.
 
 ---

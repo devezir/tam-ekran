@@ -1568,6 +1568,33 @@
                         android:text="Sıfır Reklam • Sıfır İzleyici • Tüy Kadar Hafif • Açık Kaynak\nGeliştirici: Vezir (GitHub: devezir)"
                         android:textColor="@color/renk_yazi_ikincil"
                         android:textSize="11sp" />
+
+                    <com.tamekran.launcher.AkisSatiriLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp">
+
+                        <Button
+                            android:id="@+id/dugme_uygulama_dili"
+                            style="@style/TamEkran.Dugme.Kompakt"
+                            android:text="@string/ayar_uygulama_dili"
+                            android:textColor="@color/renk_vurgu" />
+
+                        <Button
+                            android:id="@+id/dugme_geri_bildirim"
+                            style="@style/TamEkran.Dugme.Kompakt"
+                            android:text="@string/ayar_geri_bildirim" />
+
+                        <Button
+                            android:id="@+id/dugme_play_degerlendir"
+                            style="@style/TamEkran.Dugme.Kompakt"
+                            android:text="@string/ayar_play_degerlendir" />
+
+                        <Button
+                            android:id="@+id/dugme_gizlilik_politikasi"
+                            style="@style/TamEkran.Dugme.Kompakt"
+                            android:text="@string/ayar_gizlilik_politikasi" />
+                    </com.tamekran.launcher.AkisSatiriLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

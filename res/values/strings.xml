@@ -59,6 +59,12 @@
     <string name="ayar_kisitli_izin_rehber">Açılan sayfada sağ üstteki ⋮ (3 nokta) menüsünden \"Kısıtlı ayarlara izin ver\" seçeneğini açabilirsiniz.</string>
     <string name="ayar_hakkinda">Hakkında</string>
     <string name="ayar_hakkinda_ozet">Tam Ekran v%1$s • Sıfır Reklam • Açık Kaynak</string>
+    <string name="ayar_dil_sistem">Sistem Dili (Otomatik)</string>
+    <string name="ayar_uygulama_dili">🌐 Uygulama Dili</string>
+    <string name="ayar_geri_bildirim">✉️ Geri Bildirim</string>
+    <string name="ayar_play_degerlendir">⭐ Değerlendir</string>
+    <string name="ayar_gizlilik_politikasi">🔒 Gizlilik Politikası</string>
+    <string name="destek_eposta">devezir@gmail.com</string>
 
     <!-- Servisler ve İletişimler -->
     <string name="kilit_servis_aciklama">Tam Ekran - Çift dokunuşla ekranı kilitleme servisi</string>

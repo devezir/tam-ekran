@@ -24,6 +24,9 @@
 !SPEC.md
 !GELISIM_LISTESI.md
 !LICENSE
+!PRIVACY.md
+!docs/
+!docs/**
 
 # Derleme Çıktıları ve Geçici Dosyalar
 bin/

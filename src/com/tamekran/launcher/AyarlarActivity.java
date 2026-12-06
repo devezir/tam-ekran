@@ -7,6 +7,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
@@ -30,6 +31,11 @@ import java.util.Set;
  * Saf Java, %100 Türkçe, sıfır kütüphane bağımlılığı.
  */
 public class AyarlarActivity extends Activity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DilYoneticisi.uygula(newBase));
+    }
 
     public static final String AYARLAR_PREF = AyarBankasi.AYARLAR_PREF;
     public static final String ANAHTAR_IZGARA_SUTUN = AyarBankasi.ANAHTAR_IZGARA_SUTUN;
@@ -732,7 +738,10 @@ public class AyarlarActivity extends Activity {
 
         yaziDurum = (TextView) findViewById(R.id.yazi_guncelleme_durum);
         Button dugmeGuncelle = (Button) findViewById(R.id.dugme_guncelleme_denetle);
-        if (dugmeGuncelle != null) {
+        if (OzellikBayraklari.PLAY_STORE_MODU) {
+            if (dugmeGuncelle != null) dugmeGuncelle.setVisibility(View.GONE);
+            if (yaziDurum != null) yaziDurum.setVisibility(View.GONE);
+        } else if (dugmeGuncelle != null) {
             dugmeGuncelle.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -767,6 +776,82 @@ public class AyarlarActivity extends Activity {
             } catch (Throwable t) {
                 LauncherLog.d("AyarlarActivity", "Surum bilgisi alinamadi: " + t.getMessage());
             }
+        }
+
+        Button dugmeDil = (Button) findViewById(R.id.dugme_uygulama_dili);
+        if (dugmeDil != null) {
+            final String[] dilAdlari = DilYoneticisi.DIL_ADLARI.clone();
+            dilAdlari[0] = getString(R.string.ayar_dil_sistem);
+            String seciliKod = DilYoneticisi.getSeciliDilKodu(this);
+            String seciliAd = (seciliKod == null || seciliKod.length() == 0)
+                    ? dilAdlari[0] : DilYoneticisi.getDilAdi(seciliKod);
+            dugmeDil.setText(getString(R.string.ayar_uygulama_dili) + ": " + seciliAd);
+            dugmeDil.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(
+                            AyarlarActivity.this,
+                            getString(R.string.ayar_uygulama_dili),
+                            dilAdlari,
+                            new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                                @Override
+                                public void onSecildi(int which) {
+                                    DilYoneticisi.setSeciliDilKodu(AyarlarActivity.this, DilYoneticisi.DIL_KODLARI[which]);
+                                    ArayuzYardimcisi.toast(AyarlarActivity.this, dilAdlari[which]);
+                                    DilYoneticisi.yenidenOlustur(AyarlarActivity.this);
+                                }
+                            });
+                }
+            });
+        }
+
+        Button dugmeGeriBildirim = (Button) findViewById(R.id.dugme_geri_bildirim);
+        if (dugmeGeriBildirim != null) {
+            dugmeGeriBildirim.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String surum = "1.0.0";
+                    try {
+                        PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                        if (pi != null && pi.versionName != null) surum = pi.versionName;
+                    } catch (Throwable t) {
+                        LauncherLog.d("AyarlarActivity", "Surum alinamadi: " + t.getMessage());
+                    }
+                    Intent mail = new Intent(Intent.ACTION_SENDTO);
+                    mail.setData(Uri.parse("mailto:" + getString(R.string.destek_eposta)));
+                    mail.putExtra(Intent.EXTRA_SUBJECT, "Tam Ekran v" + surum + " (Android " + android.os.Build.VERSION.RELEASE + ")");
+                    try {
+                        startActivity(Intent.createChooser(mail, getString(R.string.ayar_geri_bildirim)));
+                    } catch (Throwable t) {
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.destek_eposta));
+                    }
+                }
+            });
+        }
+
+        Button dugmeDegerlendir = (Button) findViewById(R.id.dugme_play_degerlendir);
+        if (dugmeDegerlendir != null) {
+            dugmeDegerlendir.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    ArayuzYardimcisi.playStoreAc(AyarlarActivity.this, getPackageName());
+                }
+            });
+        }
+
+        Button dugmeGizlilik = (Button) findViewById(R.id.dugme_gizlilik_politikasi);
+        if (dugmeGizlilik != null) {
+            dugmeGizlilik.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW,
+                                Uri.parse("https://github.com/devezir/tam-ekran/blob/main/PRIVACY.md")));
+                    } catch (Throwable t) {
+                        LauncherLog.d("AyarlarActivity", "Gizlilik linki acilamadi: " + t.getMessage());
+                    }
+                }
+            });
         }
     }
 
