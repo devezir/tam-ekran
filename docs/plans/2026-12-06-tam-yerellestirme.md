@@ -1,7 +1,7 @@
 # Tam Yerelleştirme (Hardcoded Metinlerin Taşınması) — Plan
 
 - **Tarih:** 2026-12-06
-- **Durum:** Planlandı (henüz uygulanmadı)
+- **Durum:** Faz 1 tamamlandı (2026-12-06); Faz 2-4 planlı
 - **Dal önerisi:** `feat/tam-yerellestirme`
 - **İlgili:** `GELISIM_LISTESI.md` → "Sabit Metinlerin `strings.xml`'e Taşınması"
 
@@ -33,10 +33,17 @@ En yoğun dosyalar: `activity_ayarlar.xml` (88), `diyalog_izgara_kalibrasyonu.xm
 
 ## 3. Fazlar
 
-### Faz 1 — Ayarlar ekranı (en görünür eksik)
-- `res/layout/activity_ayarlar.xml` (88 metin) ve `AyarlarActivity.java` (42 satır).
-- Diyalog başlık/mesajları ve toast'lar dahil.
-- Kabul: Ayarlar ekranı tamamen İngilizce; TR'de metin kaybı yok.
+### Faz 1 — Ayarlar ekranı (en görünür eksik) ✅
+- [x] `res/layout/activity_ayarlar.xml`: 79 metin `@string/...` kaynağına taşındı
+  (kalan 8 metin yalnızca `▸` yön simgesi).
+- [x] `AyarlarActivity.java`: dinamik buton etiketleri, diyalog başlıkları, toast'lar
+  ve sürüm satırı `getString(...)` ile kaynaklardan okunuyor.
+- [x] Seçenek listeleri `string-array` kaynaklarına taşındı: tema renkleri, arama
+  sağlayıcıları, klasör/geçiş/dock/çekmece sıralaması, yazı stili/boyutu, simge şekli,
+  hareket ve sallama eylemleri.
+- [x] TR + EN paritesi (`test.py` dil guard'ı) ve `python build.py` doğrulandı.
+- Kabul: Ayarlar ana ekranı tamamen İngilizce; TR'de metin kaybı yok. Alt diyaloglar
+  (uygulama gizleme, sekme yönetimi, PIN, kalibratör) Faz 2-3 kapsamında.
 
 ### Faz 2 — Ana ekran, arama ve çekmece
 - `AnaEkranActivity.java`, `AramaVeCekmeceKontrolcusu.java`, `GeriAlKontrolcusu.java`,

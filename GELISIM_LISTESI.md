@@ -13,6 +13,7 @@ Bu liste, ileride projeye kazandırılması planlanan ancak mevcut performansı 
 - [ ] **Sabit Metinlerin `strings.xml`'e Taşınması:**
   - **Açıklama:** `res/layout/*.xml` ve Java içinde hâlâ çok sayıda sabit Türkçe metin var (ayarlar başlıkları, diyalog mesajları, widget seçici vb.). Tam yerelleştirme için önce bu metinlerin kaynaklara taşınması gerekir.
   - **Ölçüm (2026-12-06):** 146 layout metni + 241 Java UI satırı. Fazlı uygulama planı: `docs/plans/2026-12-06-tam-yerellestirme.md`.
+  - **Durum:** Faz 1 (Ayarlar ekranı) tamamlandı — layout ve `AyarlarActivity` metinleri TR+EN kaynaklarına taşındı, seçenek listeleri `string-array` oldu. Kalan: ana ekran/çekmece (Faz 2), araçlar/diyaloglar (Faz 3), kalan layout'lar (Faz 4).
 
 - [ ] **Play Store Yayın Hazırlığı:**
   - **Teknik Durum:** `build.py --playstore` targetSdk 36 (Android 16), OTA kapalı, `REQUEST_INSTALL_PACKAGES` kaldırılmış ve AAB `bundletool validate` kontrollü üretiyor. Ayrıntılı rehber: `docs/play-store/yayin-rehberi.md`.

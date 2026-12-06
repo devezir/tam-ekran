@@ -108,11 +108,11 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     final String[] secenekler = new String[]{
-                        "Klasik Mod (Masaüstü + Uygulama Çekmecesi)",
-                        "Tek Katmanlı Mod (Tüm Uygulamalar Masaüstünde - iOS Modu)"
+                        getString(R.string.ay_klasik_mod),
+                        getString(R.string.ay_tek_katman_mod)
                     };
                     int aktif = MasaustuYoneticisi.getMasaustuModu(AyarlarActivity.this);
-                    AyarDiyalogYardimcisi.tekliSecimDiyalogu(AyarlarActivity.this, "Ana Ekran Düzeni", secenekler, aktif, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.tekliSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_ana_ekran_duzeni), secenekler, aktif, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             if (which != MasaustuYoneticisi.getMasaustuModu(AyarlarActivity.this)) {
@@ -120,8 +120,8 @@ public class AyarlarActivity extends Activity {
                                 AyarBankasi.degisiklikDamgasiGuncelle(AyarlarActivity.this);
                                 durumlariGuncelle();
                                 String msg = (which == MasaustuYoneticisi.MOD_TEK_KATMAN_SERP)
-                                    ? "Tek Katmanlı Mod seçildi. Tüm uygulamalar masaüstüne serpilecek."
-                                    : "Klasik Mod seçildi. Özel masaüstünüz ve uygulama çekmeceniz geri yüklendi.";
+                                    ? getString(R.string.ay_tek_katman_secildi)
+                                    : getString(R.string.ay_klasik_secildi);
                                 ArayuzYardimcisi.toastUzun(AyarlarActivity.this, msg);
                             }
                         }
@@ -135,14 +135,17 @@ public class AyarlarActivity extends Activity {
             dugmeSayfaSayisi.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    final String[] secenekler = new String[]{"1 Sayfa", "2 Sayfa", "3 Sayfa", "4 Sayfa", "5 Sayfa", "7 Sayfa"};
                     final int[] degerler = new int[]{1, 2, 3, 4, 5, 7};
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Masaüstü Sayfa Sayısı", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    final String[] secenekler = new String[degerler.length];
+                    for (int i = 0; i < degerler.length; i++) {
+                        secenekler[i] = getString(R.string.ay_sayfa_secenegi, degerler[i]);
+                    }
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_masaustu_sayfa_sayisi), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             MasaustuYoneticisi.setSayfaSayisi(AyarlarActivity.this, degerler[which]);
                             durumlariGuncelle();
-                            ArayuzYardimcisi.toast(AyarlarActivity.this, "Masaüstü sayfa sayısı güncellendi: " + degerler[which]);
+                            ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_sayfa_guncellendi, degerler[which]));
                         }
                     });
                 }
@@ -150,7 +153,7 @@ public class AyarlarActivity extends Activity {
         }
 
         baglaToggle(R.id.dugme_sonsuz_kaydirma, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, false);
-        baglaSecim(R.id.dugme_arama_motoru, "Arama Sağlayıcısı", AramaMotoruYoneticisi.MOTOR_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_arama_motoru, getString(R.string.ay_arama_saglayicisi), getResources().getStringArray(R.array.dizi_arama_motorlari), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 AramaMotoruYoneticisi.setAktifMotor(AyarlarActivity.this, which);
@@ -165,10 +168,14 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     final String[] secenekler = new String[]{
-                        "⚡ Canlı Alt Bar Stüdyosu (Yükseklik, Simge, Yuva Canlı Gör)",
-                        "3 Simge", "4 Simge (Varsayılan)", "5 Simge", "6 Simge", "7 Simge"
+                        getString(R.string.ay_dock_studyosu_secenek),
+                        getString(R.string.ay_simge_adedi, 3),
+                        getString(R.string.ay_simge_adedi_varsayilan, 4),
+                        getString(R.string.ay_simge_adedi, 5),
+                        getString(R.string.ay_simge_adedi, 6),
+                        getString(R.string.ay_simge_adedi, 7)
                     };
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Alt Çubuk Simge Sayısı", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_dock_simge_baslik), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             if (which == 0) {
@@ -190,10 +197,12 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     final String[] secenekler = new String[]{
-                        "⚓ Canlı Alt Bar Stüdyosu (Yükseklik, Simge, Yuva ve Kaydırma)",
-                        "56 dp (Kompakt)", "64 dp (Sade)", "72 dp (Standart)", "80 dp (Ferah)", "88 dp (Geniş)"
+                        getString(R.string.ay_dock_studyosu_secenek2),
+                        getString(R.string.ay_dp_kompakt), getString(R.string.ay_dp_sade),
+                        getString(R.string.ay_dp_standart), getString(R.string.ay_dp_ferah),
+                        getString(R.string.ay_dp_genis)
                     };
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Alt Çubuk Ayarları", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_dock_ayarlari), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             if (which == 0) {
@@ -209,14 +218,14 @@ public class AyarlarActivity extends Activity {
             });
         }
 
-        baglaSecim(R.id.dugme_gecis_efekti, "Sayfa Geçiş Efekti", SayfaliMasaustuGorunumu.EFEKT_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_gecis_efekti, getString(R.string.ay_gecis_efekti), getResources().getStringArray(R.array.dizi_gecis_efektleri), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 AyarBankasi.editorKaydet(ayarlar.edit().putInt(YedeklemeYoneticisi.PREF_GECIS_EFEKTI, which));
             }
         });
 
-        baglaSecim(R.id.dugme_klasor_sekli, "Klasör Simge Şekli", KlasorSimgeUretici.SEKIL_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_klasor_sekli, getString(R.string.ay_klasor_sekli), getResources().getStringArray(R.array.dizi_klasor_sekilleri), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 KlasorSimgeUretici.setKlasorSekli(AyarlarActivity.this, which);
@@ -229,13 +238,13 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     final String[] secenekler = new String[]{
-                        "📐 Canlı Kalibratörü Başlat (Masaüstünde Gör)",
-                        "Küçük (6dp)",
-                        "Standart (14dp)",
-                        "Geniş (22dp)",
-                        "Sıfırla (0dp - Kenarsız)"
+                        getString(R.string.ay_guvenli_alan_baslat),
+                        getString(R.string.ay_kucuk_6),
+                        getString(R.string.ay_standart_14),
+                        getString(R.string.ay_genis_22),
+                        getString(R.string.ay_sifirla_0)
                     };
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Güvenli Alan & Kenar Kırpma", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_guvenli_alan), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             if (which == 0) {
@@ -245,7 +254,7 @@ public class AyarlarActivity extends Activity {
                                 int val = degerler[which];
                                 GuvenliAlanYoneticisi.kaydet(AyarlarActivity.this, val, val, val, val);
                                 durumlariGuncelle();
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Kenar boşlukları " + val + "dp yapıldı.");
+                                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_kenar_guncellendi, val));
                             }
                         }
                     });
@@ -253,7 +262,7 @@ public class AyarlarActivity extends Activity {
             });
         }
 
-        baglaSecim(R.id.dugme_dock_stili, "Alt Çubuk (Dock) Stili", DockArkaPlanYoneticisi.STIL_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_dock_stili, getString(R.string.ay_dock_stili), getResources().getStringArray(R.array.dizi_dock_stilleri), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 DockArkaPlanYoneticisi.setStil(AyarlarActivity.this, which);
@@ -270,13 +279,17 @@ public class AyarlarActivity extends Activity {
             dugmeBildirimRozetleri.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    final String[] secenekler = new String[]{"Kapalı", "Sayı Rozeti (Örn: 3)", "Nokta Rozeti (Minimal)"};
+                    final String[] secenekler = new String[]{
+                        getString(R.string.ay_rozet_kapali),
+                        getString(R.string.ay_rozet_sayi),
+                        getString(R.string.ay_rozet_nokta)
+                    };
                     final int[] degerler = new int[]{
                         BildirimYoneticisi.ROZET_KAPALI,
                         BildirimYoneticisi.ROZET_SAYI,
                         BildirimYoneticisi.ROZET_NOKTA
                     };
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Bildirim Rozeti Türü", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_bildirim_rozet_turu), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             int secilen = degerler[which];
@@ -284,9 +297,10 @@ public class AyarlarActivity extends Activity {
                             durumlariGuncelle();
 
                             if (secilen != BildirimYoneticisi.ROZET_KAPALI && !BildirimYoneticisi.izinVerildiMi(AyarlarActivity.this)) {
-                                AyarDiyalogYardimcisi.onayDiyalogu(AyarlarActivity.this, "Bildirim Erişimi Gerekli",
-                                    "Simgelerin üzerinde bildirim sayılarını gösterebilmek için bildirim erişim izni gereklidir.\n\nŞimdi etkinleştirmek ister misiniz?",
-                                    "İzin Ver", new Runnable() {
+                                AyarDiyalogYardimcisi.onayDiyalogu(AyarlarActivity.this,
+                                    getString(R.string.ay_bildirim_erisimi),
+                                    getString(R.string.ay_bildirim_erisimi_mesaj),
+                                    getString(R.string.izin_ver), new Runnable() {
                                         @Override
                                         public void run() {
                                             BildirimYoneticisi.izinEkraniAc(AyarlarActivity.this);
@@ -305,10 +319,11 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     final String[] secenekler = new String[]{
-                        "✨ Canlı Kalibratörü Başlat (%50 - %150 Canlı Gör)",
-                        "Küçük (%80)", "Standart (%100)", "Büyük (%115)", "Ekstra Büyük (%130)"
+                        getString(R.string.ay_simge_kalibrator),
+                        getString(R.string.ay_kucuk_80), getString(R.string.ay_standart_100),
+                        getString(R.string.ay_buyuk_115), getString(R.string.ay_ekstra_buyuk_130)
                     };
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Simge Boyutu", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_simge_boyutu_baslik), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             if (which == 0) {
@@ -320,7 +335,7 @@ public class AyarlarActivity extends Activity {
                                 AyarBankasi.setCekmeceSimgeBoyutu(AyarlarActivity.this, degerler[which]);
                                 AyarBankasi.degisiklikDamgasiGuncelle(AyarlarActivity.this);
                                 durumlariGuncelle();
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Simge boyutu: %" + degerler[which]);
+                                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_simge_boyutu_guncellendi, degerler[which]));
                             }
                         }
                     });
@@ -333,12 +348,13 @@ public class AyarlarActivity extends Activity {
             dugmeTemaRengi.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Arayüz Vurgu Rengi", TemaYoneticisi.RENK_ISIMLERI, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    String[] renkIsimleri = getResources().getStringArray(R.array.dizi_tema_renkleri);
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_vurgu_rengi), renkIsimleri, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             TemaYoneticisi.setVurguRengi(AyarlarActivity.this, TemaYoneticisi.RENK_DEGERLERI[which]);
                             durumlariGuncelle();
-                            ArayuzYardimcisi.toast(AyarlarActivity.this, "Tema rengi uygulandı: " + TemaYoneticisi.RENK_ISIMLERI[which]);
+                            ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_tema_guncellendi, getResources().getStringArray(R.array.dizi_tema_renkleri)[which]));
                         }
                     });
                 }
@@ -372,7 +388,7 @@ public class AyarlarActivity extends Activity {
         baglaToggle(R.id.dugme_sik_kullanilanlar_modu, PREF_SIK_KULLANILANLAR_MODU, true);
         baglaToggle(R.id.dugme_cekmece_sekmeleri_goster, AyarBankasi.PREF_CEKMECE_SEKMELERI_GOSTER, true);
 
-        baglaSecim(R.id.dugme_cekmece_siralamasi, "Menü Sıralaması", CekmeceSiralamasi.SIRALAMA_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_cekmece_siralamasi, getString(R.string.ay_menu_siralamasi), getResources().getStringArray(R.array.dizi_cekmece_siralama), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 CekmeceSiralamasi.setSiralamaTuru(AyarlarActivity.this, which);
@@ -385,10 +401,12 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     final String[] secenekler = new String[]{
-                        "🎨 Canlı Şeffaflık Stüdyosu (Çekmecede Canlı Gör)",
-                        "%100 (Tam Opak - Koyu)", "%85 (Hafif Şeffaf)", "%65 (Buzlu Cam)", "%40 (Aero Cam)", "%10 (Saydam Cam)"
+                        getString(R.string.ay_seffaflik_studyosu),
+                        getString(R.string.ay_seffaflik_100), getString(R.string.ay_seffaflik_85),
+                        getString(R.string.ay_seffaflik_65), getString(R.string.ay_seffaflik_40),
+                        getString(R.string.ay_seffaflik_10)
                     };
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Menü Arka Plan Şeffaflığı", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_menu_seffaflik_baslik), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             if (which == 0) {
@@ -398,7 +416,7 @@ public class AyarlarActivity extends Activity {
                                 AyarBankasi.putInt(AyarlarActivity.this, AyarBankasi.PREF_CEKMECE_SAYDAMLIK, degerler[which]);
                                 AyarBankasi.degisiklikDamgasiGuncelle(AyarlarActivity.this);
                                 durumlariGuncelle();
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Menü şeffaflığı güncellendi.");
+                                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_menu_seffaflik_guncellendi));
                             }
                         }
                     });
@@ -406,7 +424,7 @@ public class AyarlarActivity extends Activity {
             });
         }
 
-        baglaSecim(R.id.dugme_yazi_stili, "Simge Yazı Stili", YaziStiliYoneticisi.STIL_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_yazi_stili, getString(R.string.ay_yazi_stili), getResources().getStringArray(R.array.dizi_yazi_stilleri), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 YaziStiliYoneticisi.setYaziStili(AyarlarActivity.this, which);
@@ -418,12 +436,12 @@ public class AyarlarActivity extends Activity {
             dugmeSimgeYaziBoyutu.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Simge Yazı Boyutu", YaziStiliYoneticisi.BOYUT_ISIMLERI, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_yazi_boyutu_baslik), getResources().getStringArray(R.array.dizi_yazi_boyutlari), new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             YaziStiliYoneticisi.setYaziBoyutu(AyarlarActivity.this, YaziStiliYoneticisi.BOYUT_DEGERLERI[which]);
                             durumlariGuncelle();
-                            ArayuzYardimcisi.toast(AyarlarActivity.this, "Yazı boyutu: " + YaziStiliYoneticisi.BOYUT_ISIMLERI[which]);
+                            ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_yazi_boyutu_guncellendi, getResources().getStringArray(R.array.dizi_yazi_boyutlari)[which]));
                         }
                     });
                 }
@@ -433,7 +451,7 @@ public class AyarlarActivity extends Activity {
         baglaToggle(R.id.dugme_metin_golgesi, YaziStiliYoneticisi.PREF_METIN_GOLGESI, true);
         baglaToggle(R.id.dugme_simge_normalizasyonu, SimgeNormalizasyonYoneticisi.PREF_SIMGE_NORMALIZASYONU, false);
 
-        baglaSecim(R.id.dugme_simge_sekli, "Simge Adaptif Şekli", SimgeNormalizasyonYoneticisi.SEKIL_ISIMLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_simge_sekli, getString(R.string.ay_simge_sekli), getResources().getStringArray(R.array.dizi_simge_sekilleri), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 SimgeNormalizasyonYoneticisi.setSimgeSekli(AyarlarActivity.this, which);
@@ -539,14 +557,14 @@ public class AyarlarActivity extends Activity {
                         public void onSecildi(int which) {
                             MasaustuYoneticisi.setVarsayilanSayfa(AyarlarActivity.this, which);
                             durumlariGuncelle();
-                            ArayuzYardimcisi.toast(AyarlarActivity.this, "Varsayılan ana sayfa " + (which + 1) + ". sayfa olarak ayarlandı.");
+                            ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_varsayilan_sayfa_ayarlandi, which + 1));
                         }
                     });
                 }
             });
         }
 
-        baglaSecim(R.id.dugme_hareket_sallama, "Cihazı Sallama Hareketi (Shake)", SallamaAlgilayici.SALLAMA_EYLEM_METINLERI, new SecimAksiyonu() {
+        baglaSecim(R.id.dugme_hareket_sallama, getString(R.string.ay_sallama_baslik), getResources().getStringArray(R.array.dizi_sallama_eylemleri), new SecimAksiyonu() {
             @Override
             public void secildi(int which) {
                 AyarBankasi.editorKaydet(ayarlar.edit().putInt(SallamaAlgilayici.PREF_SALLAMA_EYLEMI, which));
@@ -605,7 +623,7 @@ public class AyarlarActivity extends Activity {
                     if (basarili) {
                         ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.yedek_alindi));
                     } else {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "Yedek alınırken hata oluştu.");
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_yedek_hata));
                     }
                 }
             });
@@ -645,9 +663,9 @@ public class AyarlarActivity extends Activity {
                     try {
                         Intent niyet = new Intent(Intent.ACTION_GET_CONTENT);
                         niyet.setType("*/*");
-                        startActivityForResult(Intent.createChooser(niyet, "Yedek Dosyası Seçin (.json)"), REQUEST_DOSYADAN_YEDEK);
+                        startActivityForResult(Intent.createChooser(niyet, getString(R.string.ay_yedek_sec)), REQUEST_DOSYADAN_YEDEK);
                     } catch (Throwable t) {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "Dosya seçici açılamadı.");
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_dosya_secici_acilamadi));
                     }
                 }
             });
@@ -660,9 +678,9 @@ public class AyarlarActivity extends Activity {
                 public void onClick(View v) {
                     boolean ok = YedeklemeYoneticisi.indirilenlereDisaAktar(AyarlarActivity.this);
                     if (ok) {
-                        ArayuzYardimcisi.toastUzun(AyarlarActivity.this, "Yedek İndirilenler klasörüne (TamEkran_Yedek.json) kaydedildi.");
+                        ArayuzYardimcisi.toastUzun(AyarlarActivity.this, getString(R.string.ay_yedek_indirilenlere_kaydedildi));
                     } else {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "İndirilenler klasörüne kaydedilemedi.");
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_yedek_indirilenlere_kaydedilemedi));
                     }
                 }
             });
@@ -675,10 +693,10 @@ public class AyarlarActivity extends Activity {
                 public void onClick(View v) {
                     boolean ok = YedeklemeYoneticisi.indirilenlerdenYukle(AyarlarActivity.this);
                     if (ok) {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "Yedek İndirilenler klasöründen yüklendi!");
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_yedek_indirilenlerden_yuklendi));
                         durumlariGuncelle();
                     } else {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "İndirilenler'de 'TamEkran_Yedek.json' bulunamadı.");
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_yedek_indirilenlerde_yok));
                     }
                 }
             });
@@ -691,23 +709,23 @@ public class AyarlarActivity extends Activity {
                 public void onClick(View v) {
                     final List<OtomatikYedeklemeYoneticisi.OtoYedekBilgisi> yedekler = OtomatikYedeklemeYoneticisi.otoYedekleriListele(AyarlarActivity.this);
                     if (yedekler == null || yedekler.isEmpty()) {
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "Kayıtlı otomatik yedek bulunamadı.");
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_oto_yedek_yok));
                         return;
                     }
                     String[] basliklar = new String[yedekler.size()];
                     for (int i = 0; i < yedekler.size(); i++) {
                         OtomatikYedeklemeYoneticisi.OtoYedekBilgisi b = yedekler.get(i);
-                        basliklar[i] = "Yedek " + b.sira + " (" + b.tarihEtiketi + ")";
+                        basliklar[i] = getString(R.string.ay_oto_yedek_secenegi, b.sira, b.tarihEtiketi);
                     }
-                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Otomatik Yedekten Geri Yükle", basliklar, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                    AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_oto_yedek_yukle_baslik), basliklar, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                         @Override
                         public void onSecildi(int which) {
                             boolean ok = OtomatikYedeklemeYoneticisi.otoYedektenGeriYukle(AyarlarActivity.this, yedekler.get(which).dosya);
                             if (ok) {
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Otomatik yedek yüklendi!");
+                                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_oto_yedek_yuklendi));
                                 durumlariGuncelle();
                             } else {
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Otomatik yedek geri yüklenemedi.");
+                                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_oto_yedek_hata));
                             }
                         }
                     });
@@ -772,7 +790,7 @@ public class AyarlarActivity extends Activity {
         if (yaziSurum != null) {
             try {
                 PackageInfo pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-                yaziSurum.setText("Sürüm " + pInfo.versionName + " (API 8 - API 36+)");
+                yaziSurum.setText(getString(R.string.ay_surum, pInfo.versionName));
             } catch (Throwable t) {
                 LauncherLog.d("AyarlarActivity", "Surum bilgisi alinamadi: " + t.getMessage());
             }
@@ -859,17 +877,18 @@ public class AyarlarActivity extends Activity {
         final Button buton = (Button) findViewById(butonId);
         if (buton == null) return;
         int mevcutEylem = HareketYoneticisi.eylemiAl(this, anahtar, varsayilan);
-        buton.setText(HareketYoneticisi.EYLEM_METINLERI[mevcutEylem]);
+        final String[] eylemMetinleri = getResources().getStringArray(R.array.dizi_hareket_eylemleri);
+        buton.setText(eylemMetinleri[Math.max(0, Math.min(eylemMetinleri.length - 1, mevcutEylem))]);
 
         buton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, "Hareket Eylemi Seçin", HareketYoneticisi.EYLEM_METINLERI, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+                AyarDiyalogYardimcisi.listeSecimDiyalogu(AyarlarActivity.this, getString(R.string.ay_hareket_eylemi_sec), getResources().getStringArray(R.array.dizi_hareket_eylemleri), new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                     @Override
                     public void onSecildi(int which) {
                         HareketYoneticisi.eylemiKaydet(AyarlarActivity.this, anahtar, which);
-                        buton.setText(HareketYoneticisi.EYLEM_METINLERI[which]);
-                        ArayuzYardimcisi.toast(AyarlarActivity.this, "Hareket eylemi güncellendi.");
+                        buton.setText(getResources().getStringArray(R.array.dizi_hareket_eylemleri)[which]);
+                        ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.ay_hareket_guncellendi));
                     }
                 });
             }
@@ -1083,85 +1102,104 @@ public class AyarlarActivity extends Activity {
         if (dugmeVarsayilanBaslatici != null) {
             boolean varsayilan = SistemAraclariYardimcisi.varsayilanBaslaticiMi(this);
             dugmeVarsayilanBaslatici.setText(varsayilan
-                ? "🏠 Varsayılan Başlatıcı: Etkin (Tam Ekran)"
-                : "🏠 Varsayılan Başlatıcı Olarak Ayarla");
+                ? getString(R.string.ay_varsayilan_baslatici_etkin)
+                : getString(R.string.ay_varsayilan_baslatici_ayarla));
         }
 
         if (dugmeMasaustuModu != null) {
             boolean tekKatman = MasaustuYoneticisi.isTekKatmanModu(this);
-            dugmeMasaustuModu.setText("Ana Ekran Düzeni: " + (tekKatman ? "Tek Katman (iOS Modu)" : "Klasik (Çekmeceli)"));
+            dugmeMasaustuModu.setText(getString(R.string.ay_masaustu_modu,
+                getString(tekKatman ? R.string.ay_mod_tek_katman : R.string.ay_mod_klasik)));
         }
 
         Button bSayfa = (Button) findViewById(R.id.dugme_sayfa_sayisi);
         if (bSayfa != null) {
-            bSayfa.setText("Masaüstü Sayfa Sayısı: " + MasaustuYoneticisi.getSayfaSayisi(this) + " Sayfa");
+            bSayfa.setText(getString(R.string.ay_sayfa_sayisi_durum, MasaustuYoneticisi.getSayfaSayisi(this)));
         }
 
         Button bVarsayilanSayfa = (Button) findViewById(R.id.dugme_varsayilan_sayfa);
         if (bVarsayilanSayfa != null) {
             int toplam = Math.max(1, MasaustuYoneticisi.getSayfaSayisi(this));
             int vs = Math.max(0, Math.min(toplam - 1, MasaustuYoneticisi.getVarsayilanSayfa(this)));
-            bVarsayilanSayfa.setText("Varsayılan Ana Sayfa: " + (vs + 1) + ". Sayfa");
+            bVarsayilanSayfa.setText(getString(R.string.ay_varsayilan_sayfa_durum, vs + 1));
         }
 
-        guncelleToggle(R.id.dugme_sonsuz_kaydirma, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, false, "Masaüstünde Sonsuz Kaydırma", "Açık", "Kapalı");
-        guncelleSecim(R.id.dugme_arama_motoru, "Arama Sağlayıcısı", AramaMotoruYoneticisi.MOTOR_ISIMLERI, AramaMotoruYoneticisi.getAktifMotor(this));
-        guncelleSecim(R.id.dugme_klasor_sekli, "Klasör Simge Şekli", KlasorSimgeUretici.SEKIL_ISIMLERI, KlasorSimgeUretici.getKlasorSekli(this));
-        guncelleSecim(R.id.dugme_cekmece_siralamasi, "Menü Sıralaması", CekmeceSiralamasi.SIRALAMA_ISIMLERI, CekmeceSiralamasi.getSiralamaTuru(this));
+        guncelleToggle(R.id.dugme_sonsuz_kaydirma, MasaustuYoneticisi.PREF_SONSUZ_KAYDIRMA, false,
+            getString(R.string.ay_sonsuz_kaydirma), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleSecim(R.id.dugme_arama_motoru, getString(R.string.ay_arama_saglayicisi),
+            getResources().getStringArray(R.array.dizi_arama_motorlari), AramaMotoruYoneticisi.getAktifMotor(this));
+        guncelleSecim(R.id.dugme_klasor_sekli, getString(R.string.ay_klasor_sekli),
+            getResources().getStringArray(R.array.dizi_klasor_sekilleri), KlasorSimgeUretici.getKlasorSekli(this));
+        guncelleSecim(R.id.dugme_cekmece_siralamasi, getString(R.string.ay_menu_siralamasi),
+            getResources().getStringArray(R.array.dizi_cekmece_siralama), CekmeceSiralamasi.getSiralamaTuru(this));
 
         Button bSaydamlik = (Button) findViewById(R.id.dugme_cekmece_saydamlik);
         if (bSaydamlik != null) {
-            bSaydamlik.setText("Menü Arka Plan Şeffaflığı: %" + ayarlar.getInt(YedeklemeYoneticisi.PREF_CEKMECE_SAYDAMLIK, 100));
+            bSaydamlik.setText(getString(R.string.ay_menu_seffaflik_baslik) + ": %" +
+                ayarlar.getInt(YedeklemeYoneticisi.PREF_CEKMECE_SAYDAMLIK, 100));
         }
 
-        guncelleSecim(R.id.dugme_hareket_sallama, "Sallama Eylemi (Shake)", SallamaAlgilayici.SALLAMA_EYLEM_METINLERI, ayarlar.getInt(SallamaAlgilayici.PREF_SALLAMA_EYLEMI, SallamaAlgilayici.EYLEM_KAPALI));
-        guncelleToggle(R.id.dugme_masaustu_kilit, YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI, false, "Masaüstünü Kilitle", "Kilitli (Düzenlenemez)", "Açık (Serbest)");
+        guncelleSecim(R.id.dugme_hareket_sallama, getString(R.string.ay_sallama_baslik),
+            getResources().getStringArray(R.array.dizi_sallama_eylemleri),
+            ayarlar.getInt(SallamaAlgilayici.PREF_SALLAMA_EYLEMI, SallamaAlgilayici.EYLEM_KAPALI));
+        guncelleToggle(R.id.dugme_masaustu_kilit, YedeklemeYoneticisi.PREF_MASAUSTU_KILITLI, false,
+            getString(R.string.ay_masaustu_kilit), getString(R.string.ay_kilitli), getString(R.string.ay_acik_serbest));
 
         Button bDockSayisi = (Button) findViewById(R.id.dugme_dock_sayisi);
         if (bDockSayisi != null) {
-            bDockSayisi.setText("Alt Çubuk Simge Sayısı: " + ayarlar.getInt(YedeklemeYoneticisi.PREF_DOCK_SIMGE_SAYISI, 4));
+            bDockSayisi.setText(getString(R.string.ay_dock_simge_sayisi_durum,
+                ayarlar.getInt(YedeklemeYoneticisi.PREF_DOCK_SIMGE_SAYISI, 4)));
         }
 
         Button bDockYuksekligi = (Button) findViewById(R.id.dugme_dock_yuksekligi);
         if (bDockYuksekligi != null) {
             boolean kaydir = AyarBankasi.isDockKaydirilabilir(this);
-            bDockYuksekligi.setText("⚓ Canlı Düzen Stüdyosu (Alt Bar): " + AyarBankasi.getDockYuksekligi(this) + " dp (%" + AyarBankasi.getDockSimgeBoyutu(this) + " | " + (kaydir ? "Kaydırılabilir" : "Sabit") + ")");
+            bDockYuksekligi.setText(getString(R.string.ay_dock_studyosu_durum,
+                AyarBankasi.getDockYuksekligi(this), AyarBankasi.getDockSimgeBoyutu(this),
+                getString(kaydir ? R.string.ay_kaydirilabilir : R.string.ay_sabit)));
         }
 
-        guncelleToggle(R.id.dugme_dock_gorunurluk, YedeklemeYoneticisi.PREF_DOCK_GORUNUR, true, "Sabit Alt Çubuk (Dock)", "Görünür", "Gizli");
+        guncelleToggle(R.id.dugme_dock_gorunurluk, YedeklemeYoneticisi.PREF_DOCK_GORUNUR, true,
+            getString(R.string.ay_dock_gorunurluk), getString(R.string.ay_gorunur), getString(R.string.ay_gizli));
 
         Button bKilit = (Button) findViewById(R.id.dugme_uygulama_kilidi);
         if (bKilit != null) {
             boolean pinVar = UygulamaKilidiYoneticisi.pinAyarliMi(this);
             int sayi = UygulamaKilidiYoneticisi.kilitliPaketleriAl(this).size();
-            bKilit.setText("🔒 Uygulama Kilidi & PIN: " + (pinVar ? ("Aktif (" + sayi + " kilitli)") : "Kapalı (PIN Ayarla)"));
+            String pinDurum = pinVar ? getString(R.string.ay_pin_aktif, sayi) : getString(R.string.ay_pin_kapali);
+            bKilit.setText(getString(R.string.ay_uygulama_kilidi_durum, pinDurum));
         }
 
-        guncelleSecim(R.id.dugme_gecis_efekti, "Sayfa Geçiş Efekti", SayfaliMasaustuGorunumu.EFEKT_ISIMLERI, ayarlar.getInt(YedeklemeYoneticisi.PREF_GECIS_EFEKTI, SayfaliMasaustuGorunumu.EFEKT_STANDART));
+        guncelleSecim(R.id.dugme_gecis_efekti, getString(R.string.ay_gecis_efekti),
+            getResources().getStringArray(R.array.dizi_gecis_efektleri),
+            ayarlar.getInt(YedeklemeYoneticisi.PREF_GECIS_EFEKTI, SayfaliMasaustuGorunumu.EFEKT_STANDART));
 
         Button bRozet = (Button) findViewById(R.id.dugme_bildirim_rozetleri);
         if (bRozet != null) {
             int rozet = BildirimYoneticisi.getRozetTuru(this);
-            String ad = (rozet == BildirimYoneticisi.ROZET_SAYI) ? "Sayı Rozeti" : ((rozet == BildirimYoneticisi.ROZET_NOKTA) ? "Nokta Rozeti" : "Kapalı");
-            bRozet.setText("Bildirim Rozetleri: " + ad);
+            String ad = (rozet == BildirimYoneticisi.ROZET_SAYI) ? getString(R.string.ay_rozet_sayi)
+                : ((rozet == BildirimYoneticisi.ROZET_NOKTA) ? getString(R.string.ay_rozet_nokta) : getString(R.string.ay_rozet_kapali));
+            bRozet.setText(getString(R.string.ay_rozet_durum, ad));
         }
 
         Button bSimgeBoyut = (Button) findViewById(R.id.dugme_simge_boyutu);
         if (bSimgeBoyut != null) {
-            bSimgeBoyut.setText("Simge Boyutu: %" + ayarlar.getInt(YedeklemeYoneticisi.PREF_SIMGE_BOYUTU, 100));
+            bSimgeBoyut.setText(getString(R.string.ay_simge_boyutu_durum,
+                ayarlar.getInt(YedeklemeYoneticisi.PREF_SIMGE_BOYUTU, 100)));
         }
 
         Button bTema = (Button) findViewById(R.id.dugme_tema_rengi);
         if (bTema != null) {
             int mevcut = TemaYoneticisi.getVurguRengi(this);
-            String ad = TemaYoneticisi.RENK_ISIMLERI[0];
+            String[] renkIsimleri = getResources().getStringArray(R.array.dizi_tema_renkleri);
+            String ad = renkIsimleri[0];
             for (int i = 0; i < TemaYoneticisi.RENK_DEGERLERI.length; i++) {
                 if (TemaYoneticisi.RENK_DEGERLERI[i] == mevcut) {
-                    ad = TemaYoneticisi.RENK_ISIMLERI[i];
+                    ad = renkIsimleri[Math.min(i, renkIsimleri.length - 1)];
                     break;
                 }
             }
-            bTema.setText("Arayüz Vurgu Rengi: " + ad);
+            bTema.setText(getString(R.string.ay_tema_rengi_durum, ad));
         }
 
         String paket = ayarlar.getString(SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, "");
@@ -1171,26 +1209,28 @@ public class AyarlarActivity extends Activity {
 
         List<String> gizliListesi = YedeklemeYoneticisi.gizlenenleriAl(this);
         if (yaziGizliSayisi != null) {
-            yaziGizliSayisi.setText(gizliListesi.size() + " uygulama gizlendi.");
+            yaziGizliSayisi.setText(getString(R.string.ay_gizli_sayisi, gizliListesi.size()));
         }
 
-        guncelleToggle(R.id.dugme_simge_etiketleri_degistir, YedeklemeYoneticisi.PREF_ETIKETLERI_GOSTER, true, "Simge Yazıları", "Açık", "Kapalı");
-        guncelleToggle(R.id.dugme_tam_ekran_modu, PREF_TAM_EKRAN_MODU, false, "Durum Çubuğunu Gizle", "Açık", "Kapalı");
-        guncelleToggle(R.id.dugme_sik_kullanilanlar_modu, PREF_SIK_KULLANILANLAR_MODU, true, "Sık Kullanılanlar Satırı", "Açık", "Kapalı");
-        guncelleToggle(R.id.dugme_cekmece_sekmeleri_goster, AyarBankasi.PREF_CEKMECE_SEKMELERI_GOSTER, true, "Çekmece Sekmeleri (Kategoriler)", "Görünür", "Gizli");
+        guncelleToggle(R.id.dugme_simge_etiketleri_degistir, YedeklemeYoneticisi.PREF_ETIKETLERI_GOSTER, true,
+            getString(R.string.ay_simge_etiketleri), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleToggle(R.id.dugme_tam_ekran_modu, PREF_TAM_EKRAN_MODU, false,
+            getString(R.string.ay_tam_ekran), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleToggle(R.id.dugme_sik_kullanilanlar_modu, PREF_SIK_KULLANILANLAR_MODU, true,
+            getString(R.string.ay_sik_kullanilanlar), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleToggle(R.id.dugme_cekmece_sekmeleri_goster, AyarBankasi.PREF_CEKMECE_SEKMELERI_GOSTER, true,
+            getString(R.string.ay_cekmece_sekmeleri), getString(R.string.ay_gorunur), getString(R.string.ay_gizli));
 
         Button bYetki = (Button) findViewById(R.id.dugme_kilit_yetkisi);
         if (bYetki != null) {
             boolean yetkiVar = EkranKilitleyici.kilitYetkisiVarMi(this);
-            bYetki.setText(yetkiVar ? "🔒 Ekran Kilitleme: Yetki Aktif (Test Et)" : "🔒 Ekran Kilitleme: İzin Gerekli (Dokun)");
+            bYetki.setText(yetkiVar ? getString(R.string.ay_ekran_kilidi_aktif) : getString(R.string.ay_ekran_kilidi_izin));
         }
 
         Button bPil = (Button) findViewById(R.id.dugme_pil_kisitlamasi);
         if (bPil != null && android.os.Build.VERSION.SDK_INT >= 23) {
             boolean sinirsiz = SistemAraclariYardimcisi.pilKisitlamasiSinirsizMi(this);
-            bPil.setText(sinirsiz
-                    ? "🔋 Pil Kısıtlaması: Sınırsız (Korunuyor)"
-                    : "🔋 Pil Kısıtlamasını Kaldır (Kısıtlı — İzin Düşebilir!)");
+            bPil.setText(sinirsiz ? getString(R.string.ay_pil_sinirsiz) : getString(R.string.ay_pil_kisitli));
         }
 
         Button bDolgu = (Button) findViewById(R.id.dugme_masaustu_dolgu);
@@ -1199,24 +1239,28 @@ public class AyarlarActivity extends Activity {
             int ust = GuvenliAlanYoneticisi.getUst(this);
             int sag = GuvenliAlanYoneticisi.getSag(this);
             int alt = GuvenliAlanYoneticisi.getAlt(this);
-            bDolgu.setText("📐 Güvenli Alan / Kırpma: " + sol + "," + ust + "," + sag + "," + alt + " dp");
+            bDolgu.setText(getString(R.string.ay_guvenli_alan_durum, sol, ust, sag, alt));
         }
 
-        guncelleSecim(R.id.dugme_dock_stili, "Dock Arka Plan Stili", DockArkaPlanYoneticisi.STIL_ISIMLERI, DockArkaPlanYoneticisi.getStil(this));
-        guncelleToggle(R.id.dugme_otomatik_masaustune_ekle, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, true, "Yeni Uygulamaları Masaüstüne Ekle", "Açık", "Kapalı");
-        guncelleSecim(R.id.dugme_yazi_stili, "Simge Yazı Stili", YaziStiliYoneticisi.STIL_ISIMLERI, YaziStiliYoneticisi.getYaziStili(this));
+        guncelleSecim(R.id.dugme_dock_stili, getString(R.string.ay_dock_stili),
+            getResources().getStringArray(R.array.dizi_dock_stilleri), DockArkaPlanYoneticisi.getStil(this));
+        guncelleToggle(R.id.dugme_otomatik_masaustune_ekle, PaketDegisimAlicisi.PREF_OTOMATIK_MASAUSTUNE_EKLE, true,
+            getString(R.string.ay_otomatik_ekle), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleSecim(R.id.dugme_yazi_stili, getString(R.string.ay_yazi_stili),
+            getResources().getStringArray(R.array.dizi_yazi_stilleri), YaziStiliYoneticisi.getYaziStili(this));
 
         Button bYaziBoyut = (Button) findViewById(R.id.dugme_simge_yazi_boyutu);
         if (bYaziBoyut != null) {
             int boyut = YaziStiliYoneticisi.getYaziBoyutu(this);
-            String boyutAdi = "Standart (12sp)";
+            String[] boyutIsimleri = getResources().getStringArray(R.array.dizi_yazi_boyutlari);
+            String boyutAdi = boyutIsimleri[1];
             for (int i = 0; i < YaziStiliYoneticisi.BOYUT_DEGERLERI.length; i++) {
                 if (YaziStiliYoneticisi.BOYUT_DEGERLERI[i] == boyut) {
-                    boyutAdi = YaziStiliYoneticisi.BOYUT_ISIMLERI[i];
+                    boyutAdi = boyutIsimleri[Math.min(i, boyutIsimleri.length - 1)];
                     break;
                 }
             }
-            bYaziBoyut.setText("Simge Yazı Boyutu: " + boyutAdi);
+            bYaziBoyut.setText(getString(R.string.ay_simge_yazi_boyutu_durum, boyutAdi));
         }
 
         int mS = getMasaustuSutunSayisi(this);
@@ -1226,24 +1270,29 @@ public class AyarlarActivity extends Activity {
 
         Button bMIzgara = (Button) findViewById(R.id.dugme_masaustu_izgara_canli);
         if (bMIzgara != null) {
-            bMIzgara.setText("🏠 Masaüstü Izgarası: " + mS + " Sütun × " + mR + " Satır (Canlı Ayarla)");
+            bMIzgara.setText(getString(R.string.ay_masaustu_izgara_durum, mS, mR));
         }
         Button bCIzgara = (Button) findViewById(R.id.dugme_cekmece_izgara_canli);
         if (bCIzgara != null) {
-            bCIzgara.setText("📱 Çekmece Izgarası: " + cS + " Sütun × " + cR + " Satır (Canlı Ayarla)");
+            bCIzgara.setText(getString(R.string.ay_cekmece_izgara_durum, cS, cR));
         }
 
-        guncelleToggle(R.id.dugme_metin_golgesi, YaziStiliYoneticisi.PREF_METIN_GOLGESI, true, "Simge Metin Gölgesi", "Açık", "Kapalı");
-        guncelleToggle(R.id.dugme_duvar_kagidi_kaydirma, YedeklemeYoneticisi.PREF_DUVAR_KAGIDI_KAYDIRMA, true, "Duvar Kağıdı Paralaks Kaydırma", "Açık", "Kapalı");
+        guncelleToggle(R.id.dugme_metin_golgesi, YaziStiliYoneticisi.PREF_METIN_GOLGESI, true,
+            getString(R.string.ay_metin_golgesi), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleToggle(R.id.dugme_duvar_kagidi_kaydirma, YedeklemeYoneticisi.PREF_DUVAR_KAGIDI_KAYDIRMA, true,
+            getString(R.string.ay_duvar_kagidi), getString(R.string.ay_acik), getString(R.string.ay_kapali));
 
         Button bKapak = (Button) findViewById(R.id.dugme_klasor_kapak_modu);
         if (bKapak != null) {
             boolean kapak = KlasorKapakYoneticisi.isGenelKapakModu(this);
-            bKapak.setText("Klasör Kapağı Modu (İlk Uygulamayı Aç): " + (kapak ? "Açık (Tüm Klasörler)" : "Özel / Kapalı"));
+            bKapak.setText(getString(R.string.ay_klasor_kapak_durum,
+                getString(kapak ? R.string.ay_kapak_acik : R.string.ay_kapak_ozel)));
         }
 
-        guncelleToggle(R.id.dugme_simge_normalizasyonu, SimgeNormalizasyonYoneticisi.PREF_SIMGE_NORMALIZASYONU, false, "Simge Boyut Normalizasyonu", "Açık", "Kapalı");
-        guncelleSecim(R.id.dugme_simge_sekli, "Simge Adaptif Şekli", SimgeNormalizasyonYoneticisi.SEKIL_ISIMLERI, SimgeNormalizasyonYoneticisi.getSimgeSekli(this));
+        guncelleToggle(R.id.dugme_simge_normalizasyonu, SimgeNormalizasyonYoneticisi.PREF_SIMGE_NORMALIZASYONU, false,
+            getString(R.string.ay_simge_normalizasyonu), getString(R.string.ay_acik), getString(R.string.ay_kapali));
+        guncelleSecim(R.id.dugme_simge_sekli, getString(R.string.ay_simge_sekli),
+            getResources().getStringArray(R.array.dizi_simge_sekilleri), SimgeNormalizasyonYoneticisi.getSimgeSekli(this));
     }
 
     @Override
@@ -1252,7 +1301,7 @@ public class AyarlarActivity extends Activity {
         if (requestCode == SistemAraclariYardimcisi.REQUEST_VARSAYILAN_BASLATICI) {
             durumlariGuncelle();
             if (SistemAraclariYardimcisi.varsayilanBaslaticiMi(this)) {
-                ArayuzYardimcisi.toast(this, "Tam Ekran varsayılan başlatıcı olarak ayarlandı!");
+                ArayuzYardimcisi.toast(this, getString(R.string.varsayilan_baslatici_ayarlandi));
             }
             return;
         }
@@ -1260,10 +1309,10 @@ public class AyarlarActivity extends Activity {
         if (requestCode == REQUEST_DOSYADAN_YEDEK && resultCode == RESULT_OK && data != null && data.getData() != null) {
             boolean basarili = YedeklemeYoneticisi.dosyaIcerigindenYukle(this, data.getData());
             if (basarili) {
-                ArayuzYardimcisi.toast(this, "Yedek başarıyla yüklendi!");
+                ArayuzYardimcisi.toast(this, getString(R.string.ay_yedek_basarili));
                 durumlariGuncelle();
             } else {
-                ArayuzYardimcisi.toast(this, "Yedek dosyası okunamadı veya geçersiz.");
+                ArayuzYardimcisi.toast(this, getString(R.string.yedek_gecersiz));
             }
         }
     }
@@ -1294,7 +1343,7 @@ public class AyarlarActivity extends Activity {
             .putInt(ANAHTAR_IZGARA_SATIR, satir)
             );
         MasaustuYoneticisi.izgaraSinirlariniUyarla(this, sutun, satir);
-        ArayuzYardimcisi.toast(this, "Izgara düzeni " + sutun + "×" + satir + " olarak güncellendi.");
+        ArayuzYardimcisi.toast(this, getString(R.string.ay_izgara_guncellendi, sutun, satir));
     }
 
     private void uygulamaKilidiYonetimDiyalogu() {
@@ -1303,17 +1352,17 @@ public class AyarlarActivity extends Activity {
                 @Override
                 public void run() {
                     durumlariGuncelle();
-                    ArayuzYardimcisi.toastUzun(AyarlarActivity.this, "PIN belirlendi. Şimdi uygulamalara uzun basarak kilitleyebilirsiniz.");
+                    ArayuzYardimcisi.toastUzun(AyarlarActivity.this, getString(R.string.pin_belirlendi));
                 }
             });
         } else {
             final Set<String> kilitliler = UygulamaKilidiYoneticisi.kilitliPaketleriAl(this);
             CharSequence[] secenekler = new CharSequence[]{
-                "✏️ PIN Kodunu Değiştir",
-                "🔓 PIN Korumasını ve Tüm Kilitleri Sıfırla (" + kilitliler.size() + " kilitli)"
+                getString(R.string.ay_pin_degistir),
+                getString(R.string.ay_pin_sifirla_secenek, kilitliler.size())
             };
 
-            AyarDiyalogYardimcisi.listeSecimDiyalogu(this, "🔒 Uygulama Kilidi Yönetimi", secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
+            AyarDiyalogYardimcisi.listeSecimDiyalogu(this, getString(R.string.ay_uygulama_kilidi_yonetimi), secenekler, new AyarDiyalogYardimcisi.SecimDinleyicisi() {
                 @Override
                 public void onSecildi(int which) {
                     if (which == 0) {
@@ -1334,7 +1383,7 @@ public class AyarlarActivity extends Activity {
                             public void run() {
                                 UygulamaKilidiYoneticisi.pinSifirla(AyarlarActivity.this);
                                 durumlariGuncelle();
-                                ArayuzYardimcisi.toast(AyarlarActivity.this, "Uygulama kilidi ve PIN sıfırlandı.");
+                                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.pin_sifirlandi));
                             }
                         });
                     }
@@ -1367,7 +1416,7 @@ public class AyarlarActivity extends Activity {
                     AyarBankasi.editorKaydet(ayarlar.edit().putString(SimgePaketiYoneticisi.ANAHTAR_AKTIF_PAKET, paketler.get(which - 1).paketAdi));
                 }
                 durumlariGuncelle();
-                ArayuzYardimcisi.toast(AyarlarActivity.this, "Simge paketi uygulandı.");
+                ArayuzYardimcisi.toast(AyarlarActivity.this, getString(R.string.simge_paketi_uygulandi));
             }
         });
     }

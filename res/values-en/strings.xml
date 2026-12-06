@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="uygulama_adi">Tam Ekran</string>
     <string name="uygulama_slogan">Complete Home Interface</string>
@@ -119,4 +119,256 @@
     <string name="kisayol_ekle_baslik">Add to Home Screen</string>
     <string name="kisayol_ekle_soru">Add %1$s shortcut to your desktop?</string>
     <string name="ekle">Add</string>
+
+    <!-- Ayarlar Ekrani -->
+    <string name="ay_geri">← Back</string>
+    <string name="ay_varsayilan_baslatici_ayarla">🏠 Set as Default Launcher</string>
+    <string name="ay_varsayilan_baslatici_etkin">🏠 Default Launcher: Active (Tam Ekran)</string>
+    <string name="ay_kat_masaustu">🏠 Home Screen &amp; Pages</string>
+    <string name="ay_kat_dock">⚓ Dock &amp; Folders</string>
+    <string name="ay_kat_cekmece">📱 App Drawer &amp; Search</string>
+    <string name="ay_kat_tema">🎨 Theme, Icons &amp; Notifications</string>
+    <string name="ay_kat_hareket">👆 Gestures, Buttons &amp; Screen Lock</string>
+    <string name="ay_kat_guvenlik">🔒 Security, Privacy &amp; Digital Balance</string>
+    <string name="ay_kat_yedekleme">💾 Backup &amp; Restore</string>
+    <string name="ay_kat_sistem">⚙️ System, Updates &amp; About</string>
+    <string name="ay_12_ayar">12 settings</string>
+    <string name="ay_6_ayar">6 settings</string>
+    <string name="ay_8_ayar">8 settings</string>
+    <string name="ay_2_ayar">2 settings</string>
+    <string name="ay_7_islem">7 actions</string>
+    <string name="ay_masaustu_izgarasi">🏠 Home Grid (Tap &amp; Adjust Live)</string>
+    <string name="ay_guvenli_alan_canli">📱 Safe Area &amp; Notch Crop (Live)</string>
+    <string name="ay_dock_studyosu_kisa">⚓ Live Dock Studio</string>
+    <string name="ay_cekmece_izgarasi">📱 Drawer Grid (Tap &amp; Adjust Live)</string>
+    <string name="ay_sekmeleri_yonet">🏷️ Manage Drawer Tabs &amp; Categories...</string>
+    <string name="ay_gizlenenleri_yonet">Manage Hidden Apps...</string>
+    <string name="ay_simge_paketi_sec">Choose Icon Pack...</string>
+    <string name="ay_ekran_kilit_izni_dugme">🔒 Screen Lock Permission: Check</string>
+    <string name="ay_pil_kisitlama_dugme">🔋 Remove Battery Restrictions (Prevent Permission Drop)</string>
+    <string name="ay_uzun_basma_masaustu">🏠 Home Long-Press Menu...</string>
+    <string name="ay_uzun_basma_cekmece">📱 Drawer Long-Press Menu...</string>
+    <string name="ay_eylem_yok">Do Nothing</string>
+    <string name="ay_eylem_bildirim">Open Notification Panel</string>
+    <string name="ay_eylem_tum_uygulamalar">Open All Apps Menu</string>
+    <string name="ay_eylem_ekran_kilitle">Lock Screen</string>
+    <string name="ay_eylem_hizli_ayarlar">Open Quick Settings</string>
+    <string name="ay_eylem_ayarlar">Launcher Settings</string>
+    <string name="ay_sallama_baslik">Device Shake Gesture</string>
+    <string name="ay_sallama_durum">Shake Action: %1$s</string>
+    <string name="ay_uygulama_kilidi_pin">🔒 App Lock &amp; PIN Management</string>
+    <string name="ay_kullanim_raporu">📊 Usage Stats &amp; Time Report</string>
+    <string name="ay_yedek_al">Back Up</string>
+    <string name="ay_yedegi_yukle">Restore Backup</string>
+    <string name="ay_yedek_paylas">📤 Share Backup (WhatsApp, Drive...)</string>
+    <string name="ay_yedek_dosyadan">📥 Import Backup from File...</string>
+    <string name="ay_indirilenlere_kaydet">💾 Save to Downloads</string>
+    <string name="ay_indirilenlerden_yukle">📂 Load from Downloads</string>
+    <string name="ay_oto_yedek_geri">🔄 Restore from Auto Backup (Last 3)...</string>
+    <string name="ay_guncellemeleri_denetle">Check for Updates Now</string>
+    <string name="ay_hakkinda_baslik">Tam Ekran: Complete Home Interface</string>
+    <string name="ay_hakkinda_slogan">Zero Ads • Zero Trackers • Feather Light • Open Source\nDeveloper: Vezir (GitHub: devezir)</string>
+    <string name="ay_surum">Version %1$s (API 8 - API 36+)</string>
+    <string name="ay_masaustu_modu">Home Layout: %1$s</string>
+    <string name="ay_mod_klasik">Classic (with Drawer)</string>
+    <string name="ay_mod_tek_katman">Single Layer (iOS Mode)</string>
+    <string name="ay_sayfa_sayisi_durum">Home Page Count: %1$d</string>
+    <string name="ay_varsayilan_sayfa_durum">Default Home Page: %1$d</string>
+    <string name="ay_sayfa_secenegi">Page %1$d</string>
+    <string name="ay_dock_simge_sayisi_durum">Dock Icon Count: %1$d</string>
+    <string name="ay_dock_studyosu_durum">⚓ Live Layout Studio (Dock): %1$d dp (%%%2$d | %3$s)</string>
+    <string name="ay_kaydirilabilir">Scrollable</string>
+    <string name="ay_sabit">Fixed</string>
+    <string name="ay_uygulama_kilidi_durum">🔒 App Lock &amp; PIN: %1$s</string>
+    <string name="ay_pin_aktif">Active (%1$d locked)</string>
+    <string name="ay_pin_kapali">Off (Set PIN)</string>
+    <string name="ay_rozet_durum">Notification Badges: %1$s</string>
+    <string name="ay_simge_boyutu_durum">Icon Size: %%%1$d</string>
+    <string name="ay_tema_rengi_durum">Accent Color: %1$s</string>
+    <string name="ay_gizli_sayisi">%1$d apps hidden.</string>
+    <string name="ay_ekran_kilidi_aktif">🔒 Screen Lock: Permission Active (Test)</string>
+    <string name="ay_ekran_kilidi_izin">🔒 Screen Lock: Permission Required (Tap)</string>
+    <string name="ay_pil_sinirsiz">🔋 Battery: Unrestricted (Protected)</string>
+    <string name="ay_pil_kisitli">🔋 Remove Battery Restriction (Restricted — Permission May Drop!)</string>
+    <string name="ay_guvenli_alan_durum">📐 Safe Area / Crop: %1$d,%2$d,%3$d,%4$d dp</string>
+    <string name="ay_simge_yazi_boyutu_durum">Icon Label Size: %1$s</string>
+    <string name="ay_masaustu_izgara_durum">🏠 Home Grid: %1$d Columns × %2$d Rows (Adjust Live)</string>
+    <string name="ay_cekmece_izgara_durum">📱 Drawer Grid: %1$d Columns × %2$d Rows (Adjust Live)</string>
+    <string name="ay_klasor_kapak_durum">Folder Cover Mode (Open First App): %1$s</string>
+    <string name="ay_kapak_acik">On (All Folders)</string>
+    <string name="ay_kapak_ozel">Custom / Off</string>
+    <string name="ay_acik">On</string>
+    <string name="ay_kapali">Off</string>
+    <string name="ay_gorunur">Visible</string>
+    <string name="ay_gizli">Hidden</string>
+    <string name="ay_kilitli">Locked (Not Editable)</string>
+    <string name="ay_acik_serbest">On (Free)</string>
+    <string name="ay_sonsuz_kaydirma">Infinite Scroll on Home</string>
+    <string name="ay_masaustu_kilit">Lock Home Screen</string>
+    <string name="ay_dock_gorunurluk">Fixed Dock</string>
+    <string name="ay_simge_etiketleri">Icon Labels</string>
+    <string name="ay_tam_ekran">Hide Status Bar</string>
+    <string name="ay_sik_kullanilanlar">Frequently Used Row</string>
+    <string name="ay_cekmece_sekmeleri">Drawer Tabs (Categories)</string>
+    <string name="ay_metin_golgesi">Icon Text Shadow</string>
+    <string name="ay_duvar_kagidi">Wallpaper Parallax Scrolling</string>
+    <string name="ay_simge_normalizasyonu">Icon Size Normalization</string>
+    <string name="ay_otomatik_ekle">Add New Apps to Home</string>
+    <string name="ay_arama_saglayicisi">Search Provider</string>
+    <string name="ay_menu_seffaflik_baslik">Menu Background Transparency</string>
+    <string name="ay_ana_ekran_duzeni">Home Screen Layout</string>
+    <string name="ay_klasik_mod">Classic Mode (Home + App Drawer)</string>
+    <string name="ay_tek_katman_mod">Single Layer Mode (All Apps on Home - iOS Mode)</string>
+    <string name="ay_tek_katman_secildi">Single Layer Mode selected. All apps will be spread across the home screen.</string>
+    <string name="ay_klasik_secildi">Classic Mode selected. Your custom home screen and app drawer are restored.</string>
+    <string name="ay_masaustu_sayfa_sayisi">Home Page Count</string>
+    <string name="ay_sayfa_guncellendi">Home page count updated: %1$d</string>
+    <string name="ay_dock_simge_baslik">Dock Icon Count</string>
+    <string name="ay_dock_studyosu_secenek">⚡ Live Dock Studio (Height, Icon, Slot)</string>
+    <string name="ay_simge_adedi">%1$d Icons</string>
+    <string name="ay_simge_adedi_varsayilan">%1$d Icons (Default)</string>
+    <string name="ay_dock_ayarlari">Dock Settings</string>
+    <string name="ay_dock_studyosu_secenek2">⚓ Live Dock Studio (Height, Icon, Slot &amp; Scroll)</string>
+    <string name="ay_dp_kompakt">56 dp (Compact)</string>
+    <string name="ay_dp_sade">64 dp (Simple)</string>
+    <string name="ay_dp_standart">72 dp (Standard)</string>
+    <string name="ay_dp_ferah">80 dp (Roomy)</string>
+    <string name="ay_dp_genis">88 dp (Wide)</string>
+    <string name="ay_gecis_efekti">Page Transition Effect</string>
+    <string name="ay_klasor_sekli">Folder Icon Shape</string>
+    <string name="ay_guvenli_alan">Safe Area &amp; Edge Crop</string>
+    <string name="ay_guvenli_alan_baslat">📐 Start Live Calibrator (See on Home)</string>
+    <string name="ay_kucuk_6">Small (6dp)</string>
+    <string name="ay_standart_14">Standard (14dp)</string>
+    <string name="ay_genis_22">Wide (22dp)</string>
+    <string name="ay_sifirla_0">Reset (0dp - Borderless)</string>
+    <string name="ay_kenar_guncellendi">Margins set to %1$d dp.</string>
+    <string name="ay_dock_stili">Dock Style</string>
+    <string name="ay_bildirim_rozet_turu">Notification Badge Type</string>
+    <string name="ay_rozet_kapali">Off</string>
+    <string name="ay_rozet_sayi">Number Badge (e.g. 3)</string>
+    <string name="ay_rozet_nokta">Dot Badge (Minimal)</string>
+    <string name="ay_bildirim_erisimi">Notification Access Required</string>
+    <string name="ay_bildirim_erisimi_mesaj">Notification access is required to show notification counts on icons.\n\nEnable it now?</string>
+    <string name="ay_simge_boyutu_baslik">Icon Size</string>
+    <string name="ay_simge_kalibrator">✨ Start Live Calibrator (See 50 - 150 Live)</string>
+    <string name="ay_kucuk_80">Small (80)</string>
+    <string name="ay_standart_100">Standard (100)</string>
+    <string name="ay_buyuk_115">Large (115)</string>
+    <string name="ay_ekstra_buyuk_130">Extra Large (130)</string>
+    <string name="ay_simge_boyutu_guncellendi">Icon size: %%%1$d</string>
+    <string name="ay_vurgu_rengi">Accent Color</string>
+    <string name="ay_tema_guncellendi">Theme color applied: %1$s</string>
+    <string name="ay_menu_siralamasi">Menu Sorting</string>
+    <string name="ay_seffaflik_studyosu">🎨 Live Transparency Studio (See in Drawer)</string>
+    <string name="ay_seffaflik_100">100 (Fully Opaque - Dark)</string>
+    <string name="ay_seffaflik_85">85 (Slightly Transparent)</string>
+    <string name="ay_seffaflik_65">65 (Frosted Glass)</string>
+    <string name="ay_seffaflik_40">40 (Aero Glass)</string>
+    <string name="ay_seffaflik_10">10 (Clear Glass)</string>
+    <string name="ay_menu_seffaflik_guncellendi">Menu transparency updated.</string>
+    <string name="ay_yazi_stili">Icon Label Style</string>
+    <string name="ay_yazi_boyutu_baslik">Icon Label Size</string>
+    <string name="ay_yazi_boyutu_guncellendi">Text size: %1$s</string>
+    <string name="ay_simge_sekli">Adaptive Icon Shape</string>
+    <string name="ay_varsayilan_ana_sayfa">Default Home Page</string>
+    <string name="ay_varsayilan_sayfa_ayarlandi">Default home page set to %1$d.</string>
+    <string name="ay_hareket_eylemi_sec">Select Gesture Action</string>
+    <string name="ay_hareket_guncellendi">Gesture action updated.</string>
+    <string name="ay_yedek_hata">An error occurred while backing up.</string>
+    <string name="ay_dosya_secici_acilamadi">File picker could not be opened.</string>
+    <string name="ay_yedek_indirilenlere_kaydedildi">Backup saved to Downloads (TamEkran_Yedek.json).</string>
+    <string name="ay_yedek_indirilenlere_kaydedilemedi">Could not save to Downloads.</string>
+    <string name="ay_yedek_indirilenlerden_yuklendi">Backup loaded from Downloads!</string>
+    <string name="ay_yedek_indirilenlerde_yok">TamEkran_Yedek.json not found in Downloads.</string>
+    <string name="ay_oto_yedek_yok">No saved automatic backup found.</string>
+    <string name="ay_oto_yedek_secenegi">Backup %1$d (%2$s)</string>
+    <string name="ay_oto_yedek_yukle_baslik">Restore from Automatic Backup</string>
+    <string name="ay_oto_yedek_yuklendi">Automatic backup loaded!</string>
+    <string name="ay_oto_yedek_hata">Automatic backup could not be restored.</string>
+    <string name="ay_yedek_sec">Select Backup File (.json)</string>
+    <string name="ay_yedek_basarili">Backup restored successfully!</string>
+    <string name="ay_izgara_guncellendi">Grid layout updated to %1$d×%2$d.</string>
+    <string name="ay_uygulama_kilidi_yonetimi">🔒 App Lock Management</string>
+    <string name="ay_pin_degistir">✏️ Change PIN</string>
+    <string name="ay_pin_sifirla_secenek">🔓 Reset PIN Protection and All Locks (%1$d locked)</string>
+
+    <string-array name="dizi_tema_renkleri">
+        <item>Coral Red (Default)</item>
+        <item>Ocean Blue</item>
+        <item>Emerald Green</item>
+        <item>Noble Purple</item>
+        <item>Golden Yellow</item>
+        <item>Fuchsia Pink</item>
+        <item>Carbon / Gray</item>
+    </string-array>
+    <string-array name="dizi_arama_motorlari">
+        <item>📱 On-Device App Menu</item>
+        <item>🌐 Google Search</item>
+        <item>🦆 DuckDuckGo (Private &amp; Tracker-Free)</item>
+        <item>🟡 Yandex Search</item>
+        <item>🔷 Microsoft Bing</item>
+    </string-array>
+    <string-array name="dizi_klasor_sekilleri">
+        <item>Squircle (Rounded Card)</item>
+        <item>Circle (Full Circle)</item>
+        <item>Square (Modern Square)</item>
+    </string-array>
+    <string-array name="dizi_gecis_efektleri">
+        <item>Standard (Slide)</item>
+        <item>Cube (3D Flip)</item>
+        <item>Depth (Zoom)</item>
+        <item>Accordion (Fold)</item>
+    </string-array>
+    <string-array name="dizi_dock_stilleri">
+        <item>Minimalist (Fully Transparent / Invisible)</item>
+        <item>Standard Dark (Rectangular Plate)</item>
+        <item>Floating Pill Dock</item>
+        <item>Modern Platform with Top Line</item>
+    </string-array>
+    <string-array name="dizi_cekmece_siralama">
+        <item>🔤 A to Z (Alphabetical)</item>
+        <item>🔠 Z to A (Reverse Alphabetical)</item>
+        <item>🔥 Most Used (Frequency)</item>
+        <item>✨ Newest / Recently Updated</item>
+    </string-array>
+    <string-array name="dizi_yazi_stilleri">
+        <item>Normal (Standard)</item>
+        <item>Bold</item>
+        <item>Italic</item>
+        <item>Bold Italic</item>
+    </string-array>
+    <string-array name="dizi_yazi_boyutlari">
+        <item>Small (10sp)</item>
+        <item>Standard (12sp)</item>
+        <item>Large (14sp)</item>
+        <item>Extra Large (16sp)</item>
+    </string-array>
+    <string-array name="dizi_simge_sekilleri">
+        <item>Original (Free Shape)</item>
+        <item>Squircle (Nova Rounded)</item>
+        <item>Circle (Round)</item>
+        <item>Rounded Square</item>
+    </string-array>
+    <string-array name="dizi_hareket_eylemleri">
+        <item>Do Nothing</item>
+        <item>Open Notification Panel</item>
+        <item>Open Quick Settings</item>
+        <item>Open All Apps Menu</item>
+        <item>Lock Screen</item>
+        <item>Quick App Search</item>
+        <item>Launcher Settings</item>
+        <item>🔦 Toggle Flashlight</item>
+        <item>🔊 Change Sound Mode (Silent/Vibrate/Normal)</item>
+        <item>🎙️ Start Voice Search</item>
+    </string-array>
+    <string-array name="dizi_sallama_eylemleri">
+        <item>Off (Disabled)</item>
+        <item>🔒 Lock Screen</item>
+        <item>🔍 Open Quick Search</item>
+        <item>📱 Open All Apps Menu</item>
+        <item>🔔 Pull Down Notification Panel</item>
+        <item>🔦 Toggle Flashlight</item>
+        <item>🔊 Change Sound Mode (Silent/Vibrate/Normal)</item>
+    </string-array>
 </resources>

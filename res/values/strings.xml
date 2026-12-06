@@ -134,4 +134,256 @@
     <string name="kisayol_ekle_baslik">Ana Ekrana Ekle</string>
     <string name="kisayol_ekle_soru">%1$s kısayolu masaüstüne eklensin mi?</string>
     <string name="ekle">Ekle</string>
+
+    <!-- Ayarlar Ekrani -->
+    <string name="ay_geri">← Geri</string>
+    <string name="ay_varsayilan_baslatici_ayarla">🏠 Varsayılan Başlatıcı Olarak Ayarla</string>
+    <string name="ay_varsayilan_baslatici_etkin">🏠 Varsayılan Başlatıcı: Etkin (Tam Ekran)</string>
+    <string name="ay_kat_masaustu">🏠 Masaüstü ve Sayfalar</string>
+    <string name="ay_kat_dock">⚓ Alt Çubuk (Dock) ve Klasörler</string>
+    <string name="ay_kat_cekmece">📱 Uygulama Çekmecesi ve Arama</string>
+    <string name="ay_kat_tema">🎨 Tema, Simgeler ve Bildirimler</string>
+    <string name="ay_kat_hareket">👆 Hareketler, Tuşlar ve Ekran Kilidi</string>
+    <string name="ay_kat_guvenlik">🔒 Güvenlik, Gizlilik ve Dijital Denge</string>
+    <string name="ay_kat_yedekleme">💾 Yedekleme ve Geri Yükleme</string>
+    <string name="ay_kat_sistem">⚙️ Sistem, Güncelleme ve Hakkında</string>
+    <string name="ay_12_ayar">12 ayar</string>
+    <string name="ay_6_ayar">6 ayar</string>
+    <string name="ay_8_ayar">8 ayar</string>
+    <string name="ay_2_ayar">2 ayar</string>
+    <string name="ay_7_islem">7 işlem</string>
+    <string name="ay_masaustu_izgarasi">🏠 Masaüstü Izgarası (Dokun &amp; Canlı Ayarla)</string>
+    <string name="ay_guvenli_alan_canli">📱 Güvenli Alan &amp; Çentik Kırpma (Canlı)</string>
+    <string name="ay_dock_studyosu_kisa">⚓ Canlı Alt Bar Stüdyosu</string>
+    <string name="ay_cekmece_izgarasi">📱 Çekmece Izgarası (Dokun &amp; Canlı Ayarla)</string>
+    <string name="ay_sekmeleri_yonet">🏷️ Çekmece Sekmelerini &amp; Kategorileri Yönet...</string>
+    <string name="ay_gizlenenleri_yonet">Gizlenen Uygulamaları Yönet...</string>
+    <string name="ay_simge_paketi_sec">Simge Paketi Seç...</string>
+    <string name="ay_ekran_kilit_izni_dugme">🔒 Ekran Kilitleme İzni: Denetle</string>
+    <string name="ay_pil_kisitlama_dugme">🔋 Pil Kısıtlamasını Kaldır (İzin Düşmesini Önle)</string>
+    <string name="ay_uzun_basma_masaustu">🏠 Ana Sayfa Uzun Basma Menüsü...</string>
+    <string name="ay_uzun_basma_cekmece">📱 Çekmece Uzun Basma Menüsü...</string>
+    <string name="ay_eylem_yok">Hiçbir Şey Yapma</string>
+    <string name="ay_eylem_bildirim">Bildirim Panelini Aç</string>
+    <string name="ay_eylem_tum_uygulamalar">Tüm Uygulamalar Menüsünü Aç</string>
+    <string name="ay_eylem_ekran_kilitle">Ekranı Kilitle</string>
+    <string name="ay_eylem_hizli_ayarlar">Hızlı Ayarlar Panelini Aç</string>
+    <string name="ay_eylem_ayarlar">Başlatıcı Ayarları</string>
+    <string name="ay_sallama_baslik">Cihazı Sallama Hareketi (Shake)</string>
+    <string name="ay_sallama_durum">Sallama Eylemi: %1$s</string>
+    <string name="ay_uygulama_kilidi_pin">🔒 Uygulama Kilidi &amp; PIN Yönetimi</string>
+    <string name="ay_kullanim_raporu">📊 Kullanım İstatistikleri &amp; Süre Raporu</string>
+    <string name="ay_yedek_al">Yedek Al</string>
+    <string name="ay_yedegi_yukle">Yedeği Yükle</string>
+    <string name="ay_yedek_paylas">📤 Yedeği Paylaş (WhatsApp, Drive...)</string>
+    <string name="ay_yedek_dosyadan">📥 Dosyadan Yedek İçe Aktar...</string>
+    <string name="ay_indirilenlere_kaydet">💾 İndirilenler\'e Kaydet</string>
+    <string name="ay_indirilenlerden_yukle">📂 İndirilenler\'den Yükle</string>
+    <string name="ay_oto_yedek_geri">🔄 Otomatik Yedekten Geri Yükle (Son 3 Yedek)...</string>
+    <string name="ay_guncellemeleri_denetle">Güncellemeleri Şimdi Denetle</string>
+    <string name="ay_hakkinda_baslik">Tam Ekran: Eksiksiz Ana Arayüz</string>
+    <string name="ay_hakkinda_slogan">Sıfır Reklam • Sıfır İzleyici • Tüy Kadar Hafif • Açık Kaynak\nGeliştirici: Vezir (GitHub: devezir)</string>
+    <string name="ay_surum">Sürüm %1$s (API 8 - API 36+)</string>
+    <string name="ay_masaustu_modu">Ana Ekran Düzeni: %1$s</string>
+    <string name="ay_mod_klasik">Klasik (Çekmeceli)</string>
+    <string name="ay_mod_tek_katman">Tek Katman (iOS Modu)</string>
+    <string name="ay_sayfa_sayisi_durum">Masaüstü Sayfa Sayısı: %1$d Sayfa</string>
+    <string name="ay_varsayilan_sayfa_durum">Varsayılan Ana Sayfa: %1$d. Sayfa</string>
+    <string name="ay_sayfa_secenegi">%1$d Sayfa</string>
+    <string name="ay_dock_simge_sayisi_durum">Alt Çubuk Simge Sayısı: %1$d</string>
+    <string name="ay_dock_studyosu_durum">⚓ Canlı Düzen Stüdyosu (Alt Bar): %1$d dp (%%%2$d | %3$s)</string>
+    <string name="ay_kaydirilabilir">Kaydırılabilir</string>
+    <string name="ay_sabit">Sabit</string>
+    <string name="ay_uygulama_kilidi_durum">🔒 Uygulama Kilidi &amp; PIN: %1$s</string>
+    <string name="ay_pin_aktif">Aktif (%1$d kilitli)</string>
+    <string name="ay_pin_kapali">Kapalı (PIN Ayarla)</string>
+    <string name="ay_rozet_durum">Bildirim Rozetleri: %1$s</string>
+    <string name="ay_simge_boyutu_durum">Simge Boyutu: %%%1$d</string>
+    <string name="ay_tema_rengi_durum">Arayüz Vurgu Rengi: %1$s</string>
+    <string name="ay_gizli_sayisi">%1$d uygulama gizlendi.</string>
+    <string name="ay_ekran_kilidi_aktif">🔒 Ekran Kilitleme: Yetki Aktif (Test Et)</string>
+    <string name="ay_ekran_kilidi_izin">🔒 Ekran Kilitleme: İzin Gerekli (Dokun)</string>
+    <string name="ay_pil_sinirsiz">🔋 Pil Kısıtlaması: Sınırsız (Korunuyor)</string>
+    <string name="ay_pil_kisitli">🔋 Pil Kısıtlamasını Kaldır (Kısıtlı — İzin Düşebilir!)</string>
+    <string name="ay_guvenli_alan_durum">📐 Güvenli Alan / Kırpma: %1$d,%2$d,%3$d,%4$d dp</string>
+    <string name="ay_simge_yazi_boyutu_durum">Simge Yazı Boyutu: %1$s</string>
+    <string name="ay_masaustu_izgara_durum">🏠 Masaüstü Izgarası: %1$d Sütun × %2$d Satır (Canlı Ayarla)</string>
+    <string name="ay_cekmece_izgara_durum">📱 Çekmece Izgarası: %1$d Sütun × %2$d Satır (Canlı Ayarla)</string>
+    <string name="ay_klasor_kapak_durum">Klasör Kapağı Modu (İlk Uygulamayı Aç): %1$s</string>
+    <string name="ay_kapak_acik">Açık (Tüm Klasörler)</string>
+    <string name="ay_kapak_ozel">Özel / Kapalı</string>
+    <string name="ay_acik">Açık</string>
+    <string name="ay_kapali">Kapalı</string>
+    <string name="ay_gorunur">Görünür</string>
+    <string name="ay_gizli">Gizli</string>
+    <string name="ay_kilitli">Kilitli (Düzenlenemez)</string>
+    <string name="ay_acik_serbest">Açık (Serbest)</string>
+    <string name="ay_sonsuz_kaydirma">Masaüstünde Sonsuz Kaydırma</string>
+    <string name="ay_masaustu_kilit">Masaüstünü Kilitle</string>
+    <string name="ay_dock_gorunurluk">Sabit Alt Çubuk (Dock)</string>
+    <string name="ay_simge_etiketleri">Simge Yazıları</string>
+    <string name="ay_tam_ekran">Durum Çubuğunu Gizle</string>
+    <string name="ay_sik_kullanilanlar">Sık Kullanılanlar Satırı</string>
+    <string name="ay_cekmece_sekmeleri">Çekmece Sekmeleri (Kategoriler)</string>
+    <string name="ay_metin_golgesi">Simge Metin Gölgesi</string>
+    <string name="ay_duvar_kagidi">Duvar Kağıdı Paralaks Kaydırma</string>
+    <string name="ay_simge_normalizasyonu">Simge Boyut Normalizasyonu</string>
+    <string name="ay_otomatik_ekle">Yeni Uygulamaları Masaüstüne Ekle</string>
+    <string name="ay_arama_saglayicisi">Arama Sağlayıcısı</string>
+    <string name="ay_menu_seffaflik_baslik">Menü Arka Plan Şeffaflığı</string>
+    <string name="ay_ana_ekran_duzeni">Ana Ekran Düzeni</string>
+    <string name="ay_klasik_mod">Klasik Mod (Masaüstü + Uygulama Çekmecesi)</string>
+    <string name="ay_tek_katman_mod">Tek Katmanlı Mod (Tüm Uygulamalar Masaüstünde - iOS Modu)</string>
+    <string name="ay_tek_katman_secildi">Tek Katmanlı Mod seçildi. Tüm uygulamalar masaüstüne serpilecek.</string>
+    <string name="ay_klasik_secildi">Klasik Mod seçildi. Özel masaüstünüz ve uygulama çekmeceniz geri yüklendi.</string>
+    <string name="ay_masaustu_sayfa_sayisi">Masaüstü Sayfa Sayısı</string>
+    <string name="ay_sayfa_guncellendi">Masaüstü sayfa sayısı güncellendi: %1$d</string>
+    <string name="ay_dock_simge_baslik">Alt Çubuk Simge Sayısı</string>
+    <string name="ay_dock_studyosu_secenek">⚡ Canlı Alt Bar Stüdyosu (Yükseklik, Simge, Yuva Canlı Gör)</string>
+    <string name="ay_simge_adedi">%1$d Simge</string>
+    <string name="ay_simge_adedi_varsayilan">%1$d Simge (Varsayılan)</string>
+    <string name="ay_dock_ayarlari">Alt Çubuk Ayarları</string>
+    <string name="ay_dock_studyosu_secenek2">⚓ Canlı Alt Bar Stüdyosu (Yükseklik, Simge, Yuva ve Kaydırma)</string>
+    <string name="ay_dp_kompakt">56 dp (Kompakt)</string>
+    <string name="ay_dp_sade">64 dp (Sade)</string>
+    <string name="ay_dp_standart">72 dp (Standart)</string>
+    <string name="ay_dp_ferah">80 dp (Ferah)</string>
+    <string name="ay_dp_genis">88 dp (Geniş)</string>
+    <string name="ay_gecis_efekti">Sayfa Geçiş Efekti</string>
+    <string name="ay_klasor_sekli">Klasör Simge Şekli</string>
+    <string name="ay_guvenli_alan">Güvenli Alan &amp; Kenar Kırpma</string>
+    <string name="ay_guvenli_alan_baslat">📐 Canlı Kalibratörü Başlat (Masaüstünde Gör)</string>
+    <string name="ay_kucuk_6">Küçük (6dp)</string>
+    <string name="ay_standart_14">Standart (14dp)</string>
+    <string name="ay_genis_22">Geniş (22dp)</string>
+    <string name="ay_sifirla_0">Sıfırla (0dp - Kenarsız)</string>
+    <string name="ay_kenar_guncellendi">Kenar boşlukları %1$d dp yapıldı.</string>
+    <string name="ay_dock_stili">Alt Çubuk (Dock) Stili</string>
+    <string name="ay_bildirim_rozet_turu">Bildirim Rozeti Türü</string>
+    <string name="ay_rozet_kapali">Kapalı</string>
+    <string name="ay_rozet_sayi">Sayı Rozeti (Örn: 3)</string>
+    <string name="ay_rozet_nokta">Nokta Rozeti (Minimal)</string>
+    <string name="ay_bildirim_erisimi">Bildirim Erişimi Gerekli</string>
+    <string name="ay_bildirim_erisimi_mesaj">Simgelerin üzerinde bildirim sayılarını gösterebilmek için bildirim erişim izni gereklidir.\n\nŞimdi etkinleştirmek ister misiniz?</string>
+    <string name="ay_simge_boyutu_baslik">Simge Boyutu</string>
+    <string name="ay_simge_kalibrator">✨ Canlı Kalibratörü Başlat (50 - 150 Arası Canlı Gör)</string>
+    <string name="ay_kucuk_80">Küçük (80)</string>
+    <string name="ay_standart_100">Standart (100)</string>
+    <string name="ay_buyuk_115">Büyük (115)</string>
+    <string name="ay_ekstra_buyuk_130">Ekstra Büyük (130)</string>
+    <string name="ay_simge_boyutu_guncellendi">Simge boyutu: %%%1$d</string>
+    <string name="ay_vurgu_rengi">Arayüz Vurgu Rengi</string>
+    <string name="ay_tema_guncellendi">Tema rengi uygulandı: %1$s</string>
+    <string name="ay_menu_siralamasi">Menü Sıralaması</string>
+    <string name="ay_seffaflik_studyosu">🎨 Canlı Şeffaflık Stüdyosu (Çekmecede Canlı Gör)</string>
+    <string name="ay_seffaflik_100">100 (Tam Opak - Koyu)</string>
+    <string name="ay_seffaflik_85">85 (Hafif Şeffaf)</string>
+    <string name="ay_seffaflik_65">65 (Buzlu Cam)</string>
+    <string name="ay_seffaflik_40">40 (Aero Cam)</string>
+    <string name="ay_seffaflik_10">10 (Saydam Cam)</string>
+    <string name="ay_menu_seffaflik_guncellendi">Menü şeffaflığı güncellendi.</string>
+    <string name="ay_yazi_stili">Simge Yazı Stili</string>
+    <string name="ay_yazi_boyutu_baslik">Simge Yazı Boyutu</string>
+    <string name="ay_yazi_boyutu_guncellendi">Yazı boyutu: %1$s</string>
+    <string name="ay_simge_sekli">Simge Adaptif Şekli</string>
+    <string name="ay_varsayilan_ana_sayfa">Varsayılan Ana Sayfa</string>
+    <string name="ay_varsayilan_sayfa_ayarlandi">Varsayılan ana sayfa %1$d. sayfa olarak ayarlandı.</string>
+    <string name="ay_hareket_eylemi_sec">Hareket Eylemi Seçin</string>
+    <string name="ay_hareket_guncellendi">Hareket eylemi güncellendi.</string>
+    <string name="ay_yedek_hata">Yedek alınırken hata oluştu.</string>
+    <string name="ay_dosya_secici_acilamadi">Dosya seçici açılamadı.</string>
+    <string name="ay_yedek_indirilenlere_kaydedildi">Yedek İndirilenler klasörüne (TamEkran_Yedek.json) kaydedildi.</string>
+    <string name="ay_yedek_indirilenlere_kaydedilemedi">İndirilenler klasörüne kaydedilemedi.</string>
+    <string name="ay_yedek_indirilenlerden_yuklendi">Yedek İndirilenler klasöründen yüklendi!</string>
+    <string name="ay_yedek_indirilenlerde_yok">İndirilenler\'de TamEkran_Yedek.json bulunamadı.</string>
+    <string name="ay_oto_yedek_yok">Kayıtlı otomatik yedek bulunamadı.</string>
+    <string name="ay_oto_yedek_secenegi">Yedek %1$d (%2$s)</string>
+    <string name="ay_oto_yedek_yukle_baslik">Otomatik Yedekten Geri Yükle</string>
+    <string name="ay_oto_yedek_yuklendi">Otomatik yedek yüklendi!</string>
+    <string name="ay_oto_yedek_hata">Otomatik yedek geri yüklenemedi.</string>
+    <string name="ay_yedek_sec">Yedek Dosyası Seçin (.json)</string>
+    <string name="ay_yedek_basarili">Yedek başarıyla yüklendi!</string>
+    <string name="ay_izgara_guncellendi">Izgara düzeni %1$d×%2$d olarak güncellendi.</string>
+    <string name="ay_uygulama_kilidi_yonetimi">🔒 Uygulama Kilidi Yönetimi</string>
+    <string name="ay_pin_degistir">✏️ PIN Kodunu Değiştir</string>
+    <string name="ay_pin_sifirla_secenek">🔓 PIN Korumasını ve Tüm Kilitleri Sıfırla (%1$d kilitli)</string>
+
+    <string-array name="dizi_tema_renkleri">
+        <item>Mercan Kırmızısı (Varsayılan)</item>
+        <item>Okyanus Mavisi</item>
+        <item>Zümrüt Yeşili</item>
+        <item>Asil Mor</item>
+        <item>Altın Sarısı</item>
+        <item>Fuşya Pembe</item>
+        <item>Karbon / Gri</item>
+    </string-array>
+    <string-array name="dizi_arama_motorlari">
+        <item>📱 Cihaz İçi Uygulama Menüsü</item>
+        <item>🌐 Google Arama</item>
+        <item>🦆 DuckDuckGo (Gizli &amp; İzleyicisiz)</item>
+        <item>🟡 Yandex Arama</item>
+        <item>🔷 Microsoft Bing</item>
+    </string-array>
+    <string-array name="dizi_klasor_sekilleri">
+        <item>Squircle (Yuvarlatılmış Kart)</item>
+        <item>Circle (Tam Daire)</item>
+        <item>Square (Modern Kare)</item>
+    </string-array>
+    <string-array name="dizi_gecis_efektleri">
+        <item>Standart (Kayan)</item>
+        <item>Küp (3D Dönüş)</item>
+        <item>Derinlik (Yakınlaşma)</item>
+        <item>Akordiyon (Katlanma)</item>
+    </string-array>
+    <string-array name="dizi_dock_stilleri">
+        <item>Minimalist (Tamamen Şeffaf / Görünmez)</item>
+        <item>Standart Koyu (Dikdörtgen Plaka)</item>
+        <item>Kayan Yuvarlak Hap (Floating Pill Dock)</item>
+        <item>Üst Çizgili Modern Platform</item>
+    </string-array>
+    <string-array name="dizi_cekmece_siralama">
+        <item>🔤 A\'dan Z\'ye (Alfabetik)</item>
+        <item>🔠 Z\'den A\'ya (Ters Alfabetik)</item>
+        <item>🔥 En Çok Kullanılanlar (Sıklık)</item>
+        <item>✨ En Yeni Yüklenenler / Güncellenenler</item>
+    </string-array>
+    <string-array name="dizi_yazi_stilleri">
+        <item>Normal (Standart)</item>
+        <item>Kalın (Bold)</item>
+        <item>İtalik (Eğik)</item>
+        <item>Kalın İtalik (Bold Italic)</item>
+    </string-array>
+    <string-array name="dizi_yazi_boyutlari">
+        <item>Küçük (10sp)</item>
+        <item>Standart (12sp)</item>
+        <item>Büyük (14sp)</item>
+        <item>Çok Büyük (16sp)</item>
+    </string-array>
+    <string-array name="dizi_simge_sekilleri">
+        <item>Orijinal (Serbest Şekil)</item>
+        <item>Squircle (Nova Yuvarlatılmış)</item>
+        <item>Daire (Yuvarlak)</item>
+        <item>Yuvarlatılmış Kare</item>
+    </string-array>
+    <string-array name="dizi_hareket_eylemleri">
+        <item>Hiçbir Şey Yapma</item>
+        <item>Bildirim Panelini Aç</item>
+        <item>Hızlı Ayarlar Panelini Aç</item>
+        <item>Tüm Uygulamalar Menüsünü Aç</item>
+        <item>Ekranı Kilitle</item>
+        <item>Hızlı Uygulama Arama</item>
+        <item>Başlatıcı Ayarları</item>
+        <item>🔦 Feneri Aç / Kapat</item>
+        <item>🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)</item>
+        <item>🎙️ Sesli Arama Başlat</item>
+    </string-array>
+    <string-array name="dizi_sallama_eylemleri">
+        <item>Kapalı (Devre Dışı)</item>
+        <item>🔒 Ekranı Kilitle</item>
+        <item>🔍 Hızlı Aramayı Aç</item>
+        <item>📱 Tüm Uygulamalar Menüsünü Aç</item>
+        <item>🔔 Bildirim Panelini İndir</item>
+        <item>🔦 Feneri Aç / Kapat</item>
+        <item>🔊 Ses Modunu Değiştir (Sessiz/Titreşim/Normal)</item>
+    </string-array>
 </resources>
